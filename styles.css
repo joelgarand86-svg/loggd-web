@@ -32,8 +32,8 @@
   --chip-dark: #222528;
   --nav-glass-light: rgba(255, 255, 255, 0.78);
   --nav-glass-dark: rgba(22, 24, 26, 0.8);
-  --glass-card-light: rgba(255, 255, 255, 0.78);
-  --glass-card-dark: rgba(28, 31, 34, 0.74);
+  --tile-bg-light: #ffffff;
+  --tile-bg-dark: #1d2024;
   --btn-bg-light: #111113;
   --btn-bg-dark: #f4f5f6;
   --btn-ink-light: #ffffff;
@@ -62,7 +62,7 @@
   --panel: var(--panel-light);
   --chip: var(--chip-light);
   --nav-glass: var(--nav-glass-light);
-  --glass-card: var(--glass-card-light);
+  --tile-bg: var(--tile-bg-light);
   --btn-bg: var(--btn-bg-light);
   --btn-ink: var(--btn-ink-light);
   --accent: var(--accent-light);
@@ -91,7 +91,7 @@
     --panel: var(--panel-dark);
     --chip: var(--chip-dark);
     --nav-glass: var(--nav-glass-dark);
-    --glass-card: var(--glass-card-dark);
+    --tile-bg: var(--tile-bg-dark);
     --btn-bg: var(--btn-bg-dark);
     --btn-ink: var(--btn-ink-dark);
     --accent: var(--accent-dark);
@@ -112,7 +112,7 @@
     --panel: light-dark(var(--panel-light), var(--panel-dark));
     --chip: light-dark(var(--chip-light), var(--chip-dark));
     --nav-glass: light-dark(var(--nav-glass-light), var(--nav-glass-dark));
-    --glass-card: light-dark(var(--glass-card-light), var(--glass-card-dark));
+    --tile-bg: light-dark(var(--tile-bg-light), var(--tile-bg-dark));
     --btn-bg: light-dark(var(--btn-bg-light), var(--btn-bg-dark));
     --btn-ink: light-dark(var(--btn-ink-light), var(--btn-ink-dark));
     --accent: light-dark(var(--accent-light), var(--accent-dark));
@@ -341,15 +341,15 @@ a {
 .loggd-plus-pill--lg {
   height: 44px;
   padding: 0 18px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1.4px solid rgba(220, 226, 236, 0.72);
-  color: #ffffff;
+  background: var(--tile-bg);
+  border: 1.4px solid var(--accent);
+  color: var(--ink);
   margin-bottom: 20px;
 }
 
 .loggd-plus-pill--lg:hover {
   transform: none;
-  border-color: rgba(220, 226, 236, 0.72);
+  border-color: var(--accent);
 }
 
 .loggd-plus-pill--lg .loggd-plus-word {
@@ -676,10 +676,9 @@ a {
   will-change: transform;
 }
 
-.tile {
-  background: var(--glass-card);
-  backdrop-filter: blur(16px) saturate(1.4);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+.tile,
+.dark-tile {
+  background: var(--tile-bg);
   border: 1px solid var(--hair);
 }
 
@@ -691,9 +690,6 @@ a {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s var(--glide);
-}
-
-.tile::before {
   background: radial-gradient(
     240px circle at var(--tx, 50%) var(--ty, 50%),
     rgba(255, 255, 255, 0.65),
@@ -703,7 +699,8 @@ a {
 }
 
 @media (prefers-color-scheme: dark) {
-  .tile::before {
+  .tile::before,
+  .dark-tile::before {
     background: radial-gradient(
       240px circle at var(--tx, 50%) var(--ty, 50%),
       rgba(235, 240, 248, 0.14),
@@ -713,15 +710,6 @@ a {
   }
 }
 
-.dark-tile::before {
-  background: radial-gradient(
-    240px circle at var(--tx, 50%) var(--ty, 50%),
-    rgba(235, 242, 252, 0.16),
-    rgba(180, 190, 204, 0.05) 48%,
-    transparent 75%
-  );
-}
-
 .tile > *,
 .dark-tile > * {
   position: relative;
@@ -729,22 +717,13 @@ a {
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .tile:hover {
+  .tile:hover,
+  .dark-tile:hover {
     transform: perspective(760px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
     border-color: rgba(120, 128, 140, 0.36);
     box-shadow:
       0 18px 36px rgba(17, 17, 19, 0.09),
       0 2px 8px rgba(17, 17, 19, 0.05);
-    transition:
-      transform 0.14s ease-out,
-      box-shadow 0.3s var(--glide),
-      border-color 0.3s var(--glide);
-  }
-
-  .dark-tile:hover {
-    transform: perspective(760px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px);
-    border-color: rgba(220, 228, 240, 0.3);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     transition:
       transform 0.14s ease-out,
       box-shadow 0.3s var(--glide),
@@ -848,32 +827,16 @@ a {
   white-space: nowrap;
 }
 
-/* Dark Bento Panel (loggd+) */
+/* loggd+ Bento Panel (adaptive Light / Dark) */
 .bento-dark {
   border-radius: 36px;
   padding: clamp(32px, 5vw, 60px);
   background:
-    radial-gradient(65% 55% at 88% 0%, rgba(212, 220, 232, 0.2), transparent 70%),
-    linear-gradient(165deg, #191b1e, #0e1012);
-  color: #f4f5f6;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.bento-dark::before {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.25px, transparent 1.25px);
-}
-
-.bento-dark::after {
-  background: radial-gradient(
-    460px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(225, 232, 245, 0.14),
-    rgba(170, 180, 196, 0.05) 44%,
-    transparent 72%
-  );
-}
-
-.bento-dark .muted {
-  color: rgba(244, 245, 246, 0.64);
+    radial-gradient(65% 55% at 88% 0%, var(--t-chrome), transparent 70%),
+    radial-gradient(60% 50% at 12% 100%, var(--t-sky), transparent 70%),
+    var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hair);
 }
 
 .plus-head {
@@ -894,19 +857,17 @@ a {
 
 .dark-tile {
   padding: 22px;
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .dark-tile-icon {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(168, 178, 192, 0.08));
-  border: 1px solid rgba(220, 226, 236, 0.22);
+  background: var(--panel);
+  border: 1px solid var(--hair);
   display: grid;
   place-items: center;
-  color: #d6dce4;
+  color: var(--accent);
   margin-bottom: 14px;
   transition: transform 0.35s var(--settle);
 }
@@ -915,13 +876,13 @@ a {
   font-size: 16px;
   font-weight: 600;
   margin: 0 0 8px;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .dark-tile p {
   font-size: 14px;
   line-height: 1.5;
-  color: rgba(244, 245, 246, 0.68);
+  color: var(--grey);
   margin: 0;
 }
 

@@ -8,6 +8,24 @@ if (nav) {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
+// Smooth in-page navigation WITHOUT changing the URL hash (#plus, #faq, etc.)
+const prefersNoReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: no-preference)"
+).matches;
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener("click", (e) => {
+    const id = link.getAttribute("href").slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({
+      behavior: prefersNoReducedMotion ? "smooth" : "auto",
+      block: "start",
+    });
+  });
+});
+
 // Live zero-data timer (Privacy section)
 const timerEl = document.getElementById("privacy-timer");
 if (timerEl) {
@@ -26,9 +44,6 @@ if (timerEl) {
 const supportsViewTimeline = CSS.supports(
   "(animation-timeline: view()) and (animation-range: entry)"
 );
-const prefersNoReducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: no-preference)"
-).matches;
 
 if (!supportsViewTimeline && prefersNoReducedMotion) {
   const revealEls = document.querySelectorAll(".reveal");
@@ -50,11 +65,43 @@ if (!supportsViewTimeline && prefersNoReducedMotion) {
   revealEls.forEach((el) => observer.observe(el));
 }
 
-// Trailing cursor spotlight on ALL large cards (.motion-card)
-if (
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-  prefersNoReducedMotion
-) {
+// Mobile Haptic Feedback (iOS Safari native <input switch> Taptic Engine + Android vibrate)
+const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+let triggerHaptic = () => {};
+
+if (isTouchDevice) {
+  const hapticLabel = document.createElement("label");
+  hapticLabel.setAttribute("aria-hidden", "true");
+  hapticLabel.style.cssText =
+    "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;";
+  const hapticInput = document.createElement("input");
+  hapticInput.type = "checkbox";
+  hapticInput.setAttribute("switch", "");
+  hapticInput.tabIndex = -1;
+  hapticLabel.appendChild(hapticInput);
+  document.body.appendChild(hapticLabel);
+
+  let lastHaptic = 0;
+  triggerHaptic = () => {
+    const now = performance.now();
+    if (now - lastHaptic < 75) return;
+    lastHaptic = now;
+    if (typeof navigator.vibrate === "function") {
+      navigator.vibrate(6);
+    } else {
+      hapticLabel.click();
+    }
+  };
+
+  document
+    .querySelectorAll(".tile, .dark-tile, .qa summary, .btn, .loggd-plus-pill")
+    .forEach((el) => {
+      el.addEventListener("click", triggerHaptic, { passive: true });
+    });
+}
+
+// Trailing cursor / finger spotlight on ALL large cards (.motion-card) — Desktop + iPhone
+if (prefersNoReducedMotion) {
   document.querySelectorAll(".motion-card").forEach((card) => {
     let targetX = 0;
     let targetY = 0;
@@ -64,8 +111,8 @@ if (
     let active = false;
 
     const tick = () => {
-      currentX += (targetX - currentX) * 0.14;
-      currentY += (targetY - currentY) * 0.14;
+      currentX += (targetX - currentX) * 0.16;
+      currentY += (targetY - currentY) * 0.16;
       card.style.setProperty("--mx", `${currentX.toFixed(1)}px`);
       card.style.setProperty("--my", `${currentY.toFixed(1)}px`);
 
@@ -79,31 +126,90 @@ if (
       }
     };
 
-    card.addEventListener("pointerenter", (e) => {
+    const startAt = (clientX, clientY) => {
       const rect = card.getBoundingClientRect();
-      targetX = currentX = e.clientX - rect.left;
-      targetY = currentY = e.clientY - rect.top;
+      targetX = currentX = clientX - rect.left;
+      targetY = currentY = clientY - rect.top;
       card.style.setProperty("--mx", `${currentX.toFixed(1)}px`);
       card.style.setProperty("--my", `${currentY.toFixed(1)}px`);
       active = true;
       card.classList.add("is-hovered");
       if (!rafId) rafId = requestAnimationFrame(tick);
-    });
+    };
 
-    card.addEventListener("pointermove", (e) => {
+    const moveTo = (clientX, clientY) => {
       const rect = card.getBoundingClientRect();
-      targetX = e.clientX - rect.left;
-      targetY = e.clientY - rect.top;
+      targetX = clientX - rect.left;
+      targetY = clientY - rect.top;
+      if (!active) {
+        active = true;
+        card.classList.add("is-hovered");
+      }
       if (!rafId) rafId = requestAnimationFrame(tick);
-    });
+    };
 
-    card.addEventListener("pointerleave", () => {
+    const end = () => {
       active = false;
       card.classList.remove("is-hovered");
-    });
-  });
+    };
 
-  // 3D micro-tilt + local sheen on ALL small cards (.tile & .dark-tile)
+    // Mouse / trackpad
+    card.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") startAt(e.clientX, e.clientY);
+    });
+    card.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse") moveTo(e.clientX, e.clientY);
+    });
+    card.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse") end();
+    });
+
+    // iPhone / Touch: follow finger across free card areas + trigger haptic
+    let lastTouchStepX = 0;
+    let lastTouchStepY = 0;
+
+    card.addEventListener(
+      "touchstart",
+      (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        startAt(t.clientX, t.clientY);
+        lastTouchStepX = t.clientX;
+        lastTouchStepY = t.clientY;
+        triggerHaptic();
+      },
+      { passive: true }
+    );
+
+    card.addEventListener(
+      "touchmove",
+      (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        moveTo(t.clientX, t.clientY);
+        const dist = Math.hypot(
+          t.clientX - lastTouchStepX,
+          t.clientY - lastTouchStepY
+        );
+        if (dist > 44) {
+          lastTouchStepX = t.clientX;
+          lastTouchStepY = t.clientY;
+          triggerHaptic();
+        }
+      },
+      { passive: true }
+    );
+
+    card.addEventListener("touchend", end, { passive: true });
+    card.addEventListener("touchcancel", end, { passive: true });
+  });
+}
+
+// 3D micro-tilt + local sheen on ALL small cards (.tile & .dark-tile) — Desktop mouse
+if (
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  prefersNoReducedMotion
+) {
   document.querySelectorAll(".tile, .dark-tile").forEach((tile) => {
     tile.addEventListener("pointermove", (e) => {
       const rect = tile.getBoundingClientRect();
@@ -125,38 +231,4 @@ if (
       tile.style.setProperty("--ry", "0deg");
     });
   });
-}
-
-// Mobile Haptic Feedback (iOS Safari native <input switch> Taptic Engine + Android vibrate)
-if (window.matchMedia("(pointer: coarse)").matches) {
-  const hapticLabel = document.createElement("label");
-  hapticLabel.setAttribute("aria-hidden", "true");
-  hapticLabel.style.cssText =
-    "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;";
-  const hapticInput = document.createElement("input");
-  hapticInput.type = "checkbox";
-  hapticInput.setAttribute("switch", "");
-  hapticInput.tabIndex = -1;
-  hapticLabel.appendChild(hapticInput);
-  document.body.appendChild(hapticLabel);
-
-  let lastHaptic = 0;
-  const triggerHaptic = () => {
-    const now = performance.now();
-    if (now - lastHaptic < 60) return;
-    lastHaptic = now;
-    if (typeof navigator.vibrate === "function") {
-      navigator.vibrate(6);
-    } else {
-      hapticLabel.click();
-    }
-  };
-
-  document
-    .querySelectorAll(
-      ".tile, .dark-tile, .motion-card, .qa summary, .btn, .loggd-plus-pill"
-    )
-    .forEach((el) => {
-      el.addEventListener("click", triggerHaptic, { passive: true });
-    });
 }
