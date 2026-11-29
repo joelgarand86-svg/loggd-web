@@ -40,29 +40,93 @@ if (timerEl) {
   setInterval(updateTimer, 1000);
 }
 
-// Fallback scroll reveal for browsers without CSS scroll-driven animations
-const supportsViewTimeline = CSS.supports(
-  "(animation-timeline: view()) and (animation-range: entry)"
-);
+// Choreographed Staggered Scroll Animations (iPhones, copy, tiles, FAQ rows appear sequentially)
+if (prefersNoReducedMotion) {
+  document.documentElement.classList.add("anim-ready");
 
-if (!supportsViewTimeline && prefersNoReducedMotion) {
-  const revealEls = document.querySelectorAll(".reveal");
-  revealEls.forEach((el) => el.classList.add("is-pending"));
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove("is-pending");
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
+  const observeGroup = (elements, rootMargin = "0px 0px -10% 0px") => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          el.classList.add("is-in");
+          if (el.classList.contains("anim-tile")) {
+            const delayMs = parseInt(el.style.getPropertyValue("--d") || "0", 10);
+            setTimeout(() => el.classList.add("is-settled"), delayMs + 760);
+          }
+          io.unobserve(el);
         }
-      }
-    },
-    { threshold: 0.12 }
-  );
+      },
+      { threshold: 0.08, rootMargin }
+    );
+    elements.forEach((el) => io.observe(el));
+  };
 
-  revealEls.forEach((el) => observer.observe(el));
+  // Hero: choreographed entrance on initial load
+  const heroCopy = document.querySelector(".hero-grid > div:first-child");
+  const heroCard = document.querySelector(".hero-card");
+  if (heroCopy) {
+    heroCopy.classList.add("anim-copy");
+    heroCopy.style.setProperty("--d", "40ms");
+    requestAnimationFrame(() => heroCopy.classList.add("is-in"));
+  }
+  if (heroCard) {
+    heroCard.classList.add("anim-stage");
+    heroCard.style.setProperty("--d", "160ms");
+    requestAnimationFrame(() => heroCard.classList.add("is-in"));
+  }
+
+  // Feature chapters: copy first, then iPhone stage + phone glides up after
+  const chapterEls = [];
+  document.querySelectorAll(".chapter-grid").forEach((grid) => {
+    const copy = grid.querySelector(":scope > div:not(.chapter-stage)");
+    const stage = grid.querySelector(".chapter-stage");
+    if (copy) {
+      copy.classList.add("anim-copy");
+      copy.style.setProperty("--d", "0ms");
+      chapterEls.push(copy);
+    }
+    if (stage) {
+      stage.classList.add("anim-stage");
+      stage.style.setProperty("--d", "140ms");
+      chapterEls.push(stage);
+    }
+  });
+
+  // Privacy & Closing sections
+  document.querySelectorAll(".privacy-grid > div, .closing > .wrap").forEach((el, idx) => {
+    el.classList.add(el.classList.contains("stat-card") ? "anim-stage" : "anim-copy");
+    el.style.setProperty("--d", `${(idx % 2) * 140}ms`);
+    chapterEls.push(el);
+  });
+
+  // Bento headers
+  document.querySelectorAll(".bento-head, .plus-head").forEach((head) => {
+    head.classList.add("anim-copy");
+    head.style.setProperty("--d", "0ms");
+    chapterEls.push(head);
+  });
+
+  observeGroup(chapterEls);
+
+  // Small feature tiles cascade in one by one (75ms stagger per card)
+  document.querySelectorAll(".tile-grid, .dark-tiles").forEach((grid) => {
+    const tiles = Array.from(grid.querySelectorAll(".tile, .dark-tile"));
+    tiles.forEach((tile, i) => {
+      tile.classList.add("anim-tile");
+      tile.style.setProperty("--d", `${i * 75}ms`);
+    });
+    observeGroup(tiles, "0px 0px -6% 0px");
+  });
+
+  // FAQ rows stagger in cleanly
+  const faqRows = Array.from(document.querySelectorAll(".faq-list .qa"));
+  faqRows.forEach((row, i) => {
+    row.classList.add("anim-row");
+    row.style.setProperty("--d", `${i * 65}ms`);
+  });
+  observeGroup(faqRows, "0px 0px -6% 0px");
 }
 
 // Mobile Haptic Feedback (iOS Safari native <input switch> Taptic Engine + Android vibrate)

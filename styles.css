@@ -1096,37 +1096,79 @@ a {
   margin: 24px 0;
 }
 
-/* Scroll-Driven Entry Reveal */
+/* Choreographed Staggered Scroll Animations (Apple-style sequential entrance) */
 @media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes reveal-up {
-      from {
-        opacity: 0.01;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal {
-      animation: reveal-up auto linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0px entry 140px;
-    }
+  .anim-ready .anim-copy {
+    opacity: 0;
+    transform: translateY(34px);
   }
-}
 
-.reveal.is-pending {
-  opacity: 0;
-  transform: translateY(20px);
-}
+  .anim-ready .anim-stage {
+    opacity: 0;
+    transform: translateY(48px) scale(0.96);
+  }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.65s var(--glide), transform 0.65s var(--glide);
+  .anim-ready .anim-stage .phone {
+    opacity: 0;
+    transform: translateY(42px) scale(0.94);
+  }
+
+  .anim-ready .anim-tile {
+    opacity: 0;
+    transform: perspective(760px) translateY(34px) scale(0.96);
+  }
+
+  .anim-ready .anim-row {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  .anim-ready .anim-copy.is-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.78s var(--glide) var(--d, 0ms),
+      transform 0.85s var(--glide) var(--d, 0ms);
+  }
+
+  .anim-ready .anim-stage.is-in {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.82s var(--glide) var(--d, 120ms),
+      transform 0.95s var(--glide) var(--d, 120ms);
+  }
+
+  .anim-ready .anim-stage.is-in .phone {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 0.85s var(--glide) 220ms,
+      transform 1.05s var(--settle) 220ms;
+  }
+
+  .anim-ready .anim-tile.is-in {
+    opacity: 1;
+    transform: perspective(760px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0) scale(1);
+    transition:
+      opacity 0.65s var(--glide) var(--d, 0ms),
+      transform 0.75s var(--settle) var(--d, 0ms);
+  }
+
+  .anim-ready .anim-tile.is-settled {
+    transition:
+      transform 0.45s var(--glide),
+      box-shadow 0.35s var(--glide),
+      border-color 0.35s var(--glide);
+  }
+
+  .anim-ready .anim-row.is-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.55s var(--glide) var(--d, 0ms),
+      transform 0.65s var(--glide) var(--d, 0ms);
+  }
 }
 
 /* Responsive */
