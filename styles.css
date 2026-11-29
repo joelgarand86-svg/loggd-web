@@ -645,11 +645,10 @@ a {
   margin: 14px 0 0;
 }
 
-/* iPhone Hardware Frame (exact cutout for iphone17_pro_max_silver: 1470x3000) */
+/* iPhone Hardware Frame (bezel image itself defines exact 1470:3000 ratio — never squishes) */
 .phone {
   position: relative;
-  width: min(100%, 272px);
-  aspect-ratio: 1470 / 3000;
+  width: min(100%, 268px);
   z-index: 1;
   filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.16));
 }
@@ -667,8 +666,9 @@ a {
 
 .phone-bezel {
   position: relative;
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   pointer-events: none;
   user-select: none;
 }
@@ -682,7 +682,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 28vh;
-  padding-bottom: 10vh;
+  padding-bottom: 34vh;
 }
 
 .stack-card {
@@ -1298,7 +1298,7 @@ a {
   }
 
   .hero {
-    padding-top: 16px;
+    padding-top: 28px;
     padding-bottom: 24px;
   }
 
@@ -1312,8 +1312,8 @@ a {
   }
 
   .stack-list {
-    gap: 100px;
-    padding-bottom: 48px;
+    gap: 110px;
+    padding-bottom: 26vh;
   }
 
   .stack-card {
@@ -1361,10 +1361,8 @@ a {
   }
 
   .phone--stacked {
-    width: clamp(148px, 44vw, 186px);
-    height: auto;
-    max-height: none;
-    aspect-ratio: 1470 / 3000;
+    width: 184px;
+    max-width: 52vw;
   }
 
   .tile-grid,
@@ -1394,9 +1392,5 @@ a {
   .dark-tiles,
   .footer-grid {
     grid-template-columns: 1fr;
-  }
-
-  .phone {
-    width: min(100%, 248px);
   }
 }

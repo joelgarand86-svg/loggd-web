@@ -16,7 +16,16 @@ const prefersNoReducedMotion = window.matchMedia(
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (e) => {
     const id = link.getAttribute("href").slice(1);
-    const target = id ? document.getElementById(id) : null;
+    if (!id) return;
+    if (id === "top") {
+      e.preventDefault();
+      window.scrollTo({
+        top: 0,
+        behavior: prefersNoReducedMotion ? "smooth" : "auto",
+      });
+      return;
+    }
+    const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
     target.scrollIntoView({
@@ -40,40 +49,12 @@ if (timerEl) {
   setInterval(updateTimer, 1000);
 }
 
-// Mobile Haptic Feedback (iOS Safari native <input switch> Taptic Engine + Android vibrate)
-const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
-let triggerHaptic = () => {};
-
-if (isTouchDevice) {
-  const hapticLabel = document.createElement("label");
-  hapticLabel.setAttribute("aria-hidden", "true");
-  hapticLabel.style.cssText =
-    "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden;";
-  const hapticInput = document.createElement("input");
-  hapticInput.type = "checkbox";
-  hapticInput.setAttribute("switch", "");
-  hapticInput.tabIndex = -1;
-  hapticLabel.appendChild(hapticInput);
-  document.body.appendChild(hapticLabel);
-
-  let lastHaptic = 0;
-  triggerHaptic = () => {
-    const now = performance.now();
-    if (now - lastHaptic < 70) return;
-    lastHaptic = now;
-    if (typeof navigator.vibrate === "function") {
-      navigator.vibrate(7);
-    } else {
-      hapticLabel.click();
-    }
-  };
-
-  document
-    .querySelectorAll(".tile, .dark-tile, .qa summary, .btn, .loggd-plus-pill")
-    .forEach((el) => {
-      el.addEventListener("click", triggerHaptic, { passive: true });
-    });
-}
+// Subtle haptic feedback where browser supports navigator.vibrate (Android)
+const triggerHaptic = () => {
+  if (typeof navigator.vibrate === "function") {
+    navigator.vibrate(6);
+  }
+};
 
 // Physical Sticky Card Stack — cards scale & dim behind incoming card + haptic on each transition
 const stackCards = Array.from(document.querySelectorAll(".stack-card"));
