@@ -33,7 +33,7 @@
           <span>loggd</span>
         </a>
         <nav class="nav-links" aria-label="Hauptnavigation">
-          <a class="nav-link nav-desktop-only" href="#kalender">Features</a>
+          <a class="nav-link nav-desktop-only" href="#uebersicht">Features</a>
           <a class="loggd-plus-pill" href="#plus" aria-label="loggd+">
             <span class="loggd-plus-word">loggd</span><span class="loggd-plus-sym">+</span>
           </a>
@@ -47,7 +47,7 @@
     </div>
 
     <main id="top">
-      <!-- Hero -->
+      <!-- Hero + Waitlist Form -->
       <section class="hero">
         <div class="wrap">
           <div class="hero-grid">
@@ -67,45 +67,88 @@
                   <span class="status-dot" aria-hidden="true"></span>
                   Bald im App Store
                 </span>
-                <a class="btn btn--ghost" href="#kalender">Anschauen</a>
+                <a class="btn btn--ghost" href="#uebersicht">Features ansehen ↓</a>
               </div>
               <p class="meta hero-meta">
                 Für iPhone · ab iOS 26 · Entwickelt in Deutschland
               </p>
             </div>
 
-            <div class="hero-card motion-card">
-              <div class="phone">
-                <img
-                  class="phone-screen"
-                  src="assets/01_home.webp"
-                  alt="loggd Startseite mit heutiger Schicht, Stundenübersicht und Monatsziel"
-                  width="640"
-                  height="1391"
-                  fetchpriority="high"
+            <div class="waitlist-card motion-card">
+              <p class="eyebrow">Zum Start dabei</p>
+              <h2 class="h3">Sag mir Bescheid, wenn loggd startet.</h2>
+              <p class="waitlist-desc">
+                Eine einzige Mail, sobald die App im App Store ist. Kein Newsletter, kein Spam.
+              </p>
+              <form class="waitlist-form" id="waitlist-form" novalidate>
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden />
+                <label class="sr-only" for="waitlist-email">Deine E-Mail-Adresse</label>
+                <input
+                  class="waitlist-input"
+                  id="waitlist-email"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  placeholder="name@beispiel.de"
+                  required
                 />
-                <img
-                  class="phone-bezel"
-                  src="assets/bezel-silver.webp"
-                  alt=""
-                  width="735"
-                  height="1500"
-                  fetchpriority="high"
-                />
-              </div>
+                <button class="btn waitlist-submit" type="submit">Benachrichtigen</button>
+                <p class="waitlist-status" id="waitlist-status" role="status" aria-live="polite"></p>
+              </form>
+              <p class="meta waitlist-legal">
+                Nur für die Start-Info. <a class="stat-link" href="/datenschutz">Datenschutz</a>
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Physical Sticky Stacked Feature Cards (pile up on scroll, peel back on scroll up) -->
+      <!-- Physical Sticky Stacked Feature Cards (all 5 iPhones, pile up on scroll, peel back up) -->
       <section class="stack-section" id="showcase" aria-label="App-Funktionen">
         <div class="wrap">
           <div class="stack-list">
-            <article class="stack-card motion-card" id="kalender" style="--i: 0">
+            <article class="stack-card motion-card" id="uebersicht" style="--i: 0">
               <div class="stack-card-grid">
-                <div>
-                  <span class="stack-index">01 / 04</span>
+                <div class="stack-card-copy">
+                  <span class="stack-index">01 / 05</span>
+                  <p class="eyebrow">Übersicht</p>
+                  <h2 class="h2">
+                    Dein Arbeitstag. Auf einen Blick.
+                    <span class="muted">Stunden, nächste Schicht und Monatsziel direkt auf dem Startbildschirm.</span>
+                  </h2>
+                  <p class="chapter-note">
+                    <strong>Alles Wichtige ganz oben.</strong> Öffne die App und sieh sofort, wann
+                    deine nächste Schicht startet und wie nah du an deinem Ziel bist.
+                  </p>
+                </div>
+                <div class="stack-phone-wrap">
+                  <div class="phone phone--stacked">
+                    <img
+                      class="phone-screen"
+                      src="assets/01_home.webp"
+                      alt="loggd Startseite mit heutiger Schicht, Stundenübersicht und Monatsziel"
+                      width="640"
+                      height="1391"
+                      fetchpriority="high"
+                    />
+                    <img
+                      class="phone-bezel"
+                      src="assets/bezel-silver.webp"
+                      alt=""
+                      width="735"
+                      height="1500"
+                      fetchpriority="high"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card motion-card" id="kalender" style="--i: 1">
+              <div class="stack-card-grid">
+                <div class="stack-card-copy">
+                  <span class="stack-index">02 / 05</span>
                   <p class="eyebrow">Kalender</p>
                   <h2 class="h2">
                     Dein Monat auf einen Blick.
@@ -140,10 +183,10 @@
               </div>
             </article>
 
-            <article class="stack-card motion-card" id="erfassung" style="--i: 1">
+            <article class="stack-card motion-card" id="erfassung" style="--i: 2">
               <div class="stack-card-grid">
-                <div>
-                  <span class="stack-index">02 / 04</span>
+                <div class="stack-card-copy">
+                  <span class="stack-index">03 / 05</span>
                   <p class="eyebrow">Schichten</p>
                   <h2 class="h2">
                     In Sekunden eingetragen.
@@ -178,10 +221,10 @@
               </div>
             </article>
 
-            <article class="stack-card motion-card" id="finanzen" style="--i: 2">
+            <article class="stack-card motion-card" id="finanzen" style="--i: 3">
               <div class="stack-card-grid">
-                <div>
-                  <span class="stack-index">03 / 04</span>
+                <div class="stack-card-copy">
+                  <span class="stack-index">04 / 05</span>
                   <p class="eyebrow">Finanzen</p>
                   <h2 class="h2">
                     Brutto, Netto &amp; Zuschläge.
@@ -215,10 +258,10 @@
               </div>
             </article>
 
-            <article class="stack-card motion-card" id="live" style="--i: 3">
+            <article class="stack-card motion-card" id="live" style="--i: 4">
               <div class="stack-card-grid">
-                <div>
-                  <span class="stack-index">04 / 04</span>
+                <div class="stack-card-copy">
+                  <span class="stack-index">05 / 05</span>
                   <p class="eyebrow">Live-Modus</p>
                   <h2 class="h2">
                     Läuft während der Schicht mit.

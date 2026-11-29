@@ -150,16 +150,16 @@ if (prefersNoReducedMotion) {
 
   // Hero entrance
   const heroCopy = document.querySelector(".hero-grid > div:first-child");
-  const heroCard = document.querySelector(".hero-card");
+  const waitlistCard = document.querySelector(".waitlist-card");
   if (heroCopy) {
     heroCopy.classList.add("anim-copy");
     heroCopy.style.setProperty("--d", "40ms");
     requestAnimationFrame(() => heroCopy.classList.add("is-in"));
   }
-  if (heroCard) {
-    heroCard.classList.add("anim-stage");
-    heroCard.style.setProperty("--d", "160ms");
-    requestAnimationFrame(() => heroCard.classList.add("is-in"));
+  if (waitlistCard) {
+    waitlistCard.classList.add("anim-stage");
+    waitlistCard.style.setProperty("--d", "140ms");
+    requestAnimationFrame(() => waitlistCard.classList.add("is-in"));
   }
 
   // Privacy, Closing & Bento headers
@@ -272,7 +272,7 @@ if (prefersNoReducedMotion) {
     card.addEventListener(
       "touchstart",
       (e) => {
-        if (e.target.closest("a, button, summary")) return;
+        if (e.target.closest("a, button, summary, input, label, form")) return;
         const t = e.touches[0];
         if (!t) return;
         startX = t.clientX;
@@ -352,5 +352,66 @@ if (
       tile.style.setProperty("--rx", "0deg");
       tile.style.setProperty("--ry", "0deg");
     });
+  });
+}
+
+// Launch Waitlist Form (sends directly to support@loggd.de via FormSubmit)
+const waitlistForm = document.getElementById("waitlist-form");
+const waitlistEmail = document.getElementById("waitlist-email");
+const waitlistStatus = document.getElementById("waitlist-status");
+
+if (waitlistForm && waitlistEmail && waitlistStatus) {
+  const submitBtn = waitlistForm.querySelector('button[type="submit"]');
+
+  waitlistForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = waitlistEmail.value.trim();
+
+    if (!email || !waitlistEmail.checkValidity()) {
+      waitlistStatus.textContent = "Bitte gib eine gültige E-Mail-Adresse ein.";
+      waitlistStatus.classList.add("is-error");
+      waitlistEmail.focus();
+      return;
+    }
+
+    waitlistStatus.classList.remove("is-error");
+    waitlistStatus.textContent = "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Wird eingetragen …";
+    }
+    triggerHaptic();
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/support@loggd.de", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          _subject: "loggd.de — Neue Start-Benachrichtigung",
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+      if (!res.ok) throw new Error("request failed");
+
+      waitlistForm.reset();
+      waitlistStatus.textContent =
+        "Eingetragen! Du bekommst eine Mail, sobald loggd im App Store ist.";
+      triggerHaptic();
+    } catch {
+      waitlistStatus.textContent =
+        "Hat gerade nicht geklappt. Schreib sonst kurz an support@loggd.de.";
+      waitlistStatus.classList.add("is-error");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Benachrichtigen";
+      }
+    }
   });
 }
