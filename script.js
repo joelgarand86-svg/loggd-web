@@ -97,9 +97,7 @@ if (stackCards.length > 0 && prefersNoReducedMotion) {
       }
 
       const scale = Math.max(0.86, 1 - overlapSum * 0.048);
-      const bright = Math.max(0.76, 1 - overlapSum * 0.075);
       stackCards[i].style.setProperty("--stack-scale", scale.toFixed(4));
-      stackCards[i].style.setProperty("--stack-bright", bright.toFixed(4));
 
       // Card is considered frontmost once it arrives near its sticky top
       if (rects[i].top <= 160 + i * 16) {

@@ -558,7 +558,7 @@ a {
 
 .waitlist-card {
   border-radius: 32px;
-  padding: clamp(28px, 4vw, 40px);
+  padding: clamp(24px, 4vw, 38px);
   background:
     radial-gradient(80% 70% at 85% 0%, var(--t-chrome), transparent 72%),
     var(--panel);
@@ -566,20 +566,27 @@ a {
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
 }
 
+.waitlist-card .h3 {
+  font-size: clamp(22px, 2.3vw, 28px);
+}
+
 .waitlist-desc {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-size: 15px;
   line-height: 1.5;
   color: var(--grey);
 }
 
 .waitlist-form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 .waitlist-input {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 50px;
   padding: 0 16px;
@@ -589,22 +596,28 @@ a {
   color: var(--ink);
   font-family: inherit;
   font-size: 16px;
+  line-height: 1.2;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .waitlist-input::placeholder {
   color: var(--grey2);
+  opacity: 1;
 }
 
 .waitlist-input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(120, 128, 140, 0.16);
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(120, 128, 140, 0.18);
 }
 
 .waitlist-submit {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 48px;
+  border-radius: 14px;
 }
 
 .waitlist-submit:disabled {
@@ -617,8 +630,11 @@ a {
   font-size: 14px;
   line-height: 1.45;
   font-weight: 500;
-  min-height: 20px;
   color: var(--ink);
+}
+
+.waitlist-status:empty {
+  display: none;
 }
 
 .waitlist-status.is-error {
@@ -626,7 +642,7 @@ a {
 }
 
 .waitlist-legal {
-  margin: 10px 0 0;
+  margin: 14px 0 0;
 }
 
 /* iPhone Hardware Frame (exact cutout for iphone17_pro_max_silver: 1470x3000) */
@@ -670,6 +686,7 @@ a {
 }
 
 .stack-card {
+  position: -webkit-sticky;
   position: sticky;
   top: calc(74px + var(--i, 0) * 14px);
   z-index: calc(1 + var(--i, 0));
@@ -684,9 +701,7 @@ a {
     0 24px 48px rgba(0, 0, 0, 0.1);
   transform-origin: center top;
   transform: scale(var(--stack-scale, 1));
-  filter: brightness(var(--stack-bright, 1));
-  transition: box-shadow 0.3s var(--glide);
-  will-change: transform, filter;
+  will-change: transform;
   scroll-margin-top: 84px;
 }
 
@@ -1282,37 +1297,44 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .hero {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+
+  .waitlist-card {
+    border-radius: 26px;
+    padding: 24px 20px;
+  }
+
   .stack-section {
-    padding-top: 40px;
+    padding-top: 28px;
   }
 
   .stack-list {
-    gap: 16vh;
-    padding-bottom: 8vh;
+    gap: 100px;
+    padding-bottom: 48px;
   }
 
   .stack-card {
     top: calc(64px + var(--i, 0) * 10px);
-    padding: 20px 18px 18px;
+    padding: 20px 18px 22px;
     border-radius: 28px;
-    height: calc(100svh - 112px);
-    min-height: 490px;
-    max-height: 610px;
-    display: flex;
-    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    display: block;
   }
 
   .stack-card-grid {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    flex: 1;
-    min-height: 0;
+    align-items: stretch;
+    gap: 16px;
   }
 
   .stack-index {
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     font-size: 12px;
   }
 
@@ -1322,28 +1344,26 @@ a {
   }
 
   .stack-card .h2 {
-    font-size: 23px;
-    line-height: 1.12;
+    font-size: 22px;
+    line-height: 1.14;
   }
 
   .stack-card .chapter-note {
     margin-top: 8px;
     font-size: 13.5px;
-    line-height: 1.42;
+    line-height: 1.44;
   }
 
   .stack-phone-wrap {
-    flex: 1;
-    min-height: 0;
     width: 100%;
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
   }
 
   .phone--stacked {
-    height: 100%;
-    max-height: 310px;
-    width: auto;
+    width: clamp(148px, 44vw, 186px);
+    height: auto;
+    max-height: none;
     aspect-ratio: 1470 / 3000;
   }
 
