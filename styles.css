@@ -596,158 +596,62 @@ a {
   user-select: none;
 }
 
-/* Sticky Stacked Feature Showcase */
-.showcase {
-  position: relative;
-  margin-top: clamp(72px, 10vw, 130px);
-  height: 360vh;
+/* Physical Sticky Card Stack (Apple-style stacked cards) */
+.stack-section {
+  padding-top: clamp(72px, 10vw, 130px);
 }
 
-.showcase-anchor {
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-
-.showcase-sticky {
-  position: sticky;
-  top: 72px;
-  height: calc(100svh - 84px);
-  min-height: 580px;
+.stack-list {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 28vh;
+  padding-bottom: 10vh;
 }
 
-.showcase-grid {
+.stack-card {
+  position: sticky;
+  top: calc(74px + var(--i, 0) * 14px);
+  z-index: calc(1 + var(--i, 0));
+  border-radius: 36px;
+  padding: clamp(28px, 4.5vw, 52px);
+  background:
+    radial-gradient(75% 65% at 75% 45%, var(--t-chrome) 0%, transparent 72%),
+    var(--panel);
+  border: 1px solid var(--hair);
+  box-shadow:
+    0 -8px 24px rgba(0, 0, 0, 0.05),
+    0 24px 48px rgba(0, 0, 0, 0.1);
+  transform-origin: center top;
+  transform: scale(var(--stack-scale, 1));
+  filter: brightness(var(--stack-bright, 1));
+  transition: box-shadow 0.3s var(--glide);
+  will-change: transform, filter;
+  scroll-margin-top: 84px;
+}
+
+.stack-card-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 480px);
-  gap: clamp(32px, 6vw, 80px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 340px);
+  gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
 
-.showcase-progress {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.showcase-step-num {
+.stack-index {
+  display: inline-block;
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--grey2);
+  margin-bottom: 14px;
 }
 
-.showcase-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.showcase-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--hair);
-  cursor: pointer;
-  transition: width 0.35s var(--glide), background-color 0.3s ease;
-}
-
-.showcase-dot.is-active {
-  width: 24px;
-  background: var(--ink);
-}
-
-.showcase-copy-stack {
-  position: relative;
-  min-height: 260px;
-}
-
-.showcase-copy {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(32px);
-  transition:
-    opacity 0.55s var(--glide),
-    transform 0.65s var(--glide);
-}
-
-.showcase-copy.is-active {
-  position: relative;
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
-}
-
-.showcase-copy.is-prev {
-  opacity: 0;
-  transform: translateY(-28px);
-}
-
-.showcase-copy.is-next {
-  opacity: 0;
-  transform: translateY(32px);
-}
-
-.showcase-stage {
+.stack-phone-wrap {
   display: grid;
   place-items: center;
-  padding: 32px 24px;
-  border-radius: 32px;
-  background:
-    radial-gradient(circle at 50% 44%, var(--t-chrome) 0%, transparent 72%),
-    var(--panel);
-  border: 1px solid var(--hair);
-  min-height: 580px;
 }
 
-.phone-screen-stack {
-  position: absolute;
-  left: 5.1%;
-  top: 2.2%;
-  width: 89.8%;
-  height: 95.6%;
-  border-radius: 13.5% / 6.3%;
-  overflow: hidden;
-  background: #000;
-}
-
-.phone-screen-stack .phone-screen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 0;
-  opacity: 0;
-  transform: translateY(22px) scale(0.96);
-  transition:
-    opacity 0.55s var(--glide),
-    transform 0.65s var(--glide);
-}
-
-.phone-screen-stack .phone-screen.is-active {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  z-index: 2;
-}
-
-.phone-screen-stack .phone-screen.is-prev {
-  opacity: 0;
-  transform: translateY(-18px) scale(0.95);
-  z-index: 1;
-}
-
-.phone-screen-stack .phone-screen.is-next {
-  opacity: 0;
-  transform: translateY(24px) scale(0.96);
-  z-index: 1;
+.phone--stacked {
+  width: min(100%, 248px);
 }
 
 /* Fallback chapter class (used for Privacy) */
@@ -1311,51 +1215,42 @@ a {
   }
 
   .hero-grid,
-  .showcase-grid,
+  .stack-card-grid,
   .privacy-grid,
   .faq-grid {
     grid-template-columns: 1fr;
   }
 
-  .showcase {
-    height: 340vh;
+  .stack-list {
+    gap: 20vh;
   }
 
-  .showcase-sticky {
-    top: 64px;
-    height: calc(100svh - 72px);
-    min-height: 540px;
+  .stack-card {
+    top: calc(64px + var(--i, 0) * 12px);
+    padding: 22px 20px;
+    border-radius: 28px;
   }
 
-  .showcase-grid {
+  .stack-card-grid {
     gap: 18px;
   }
 
-  .showcase-progress {
-    margin-bottom: 12px;
+  .stack-index {
+    margin-bottom: 8px;
   }
 
-  .showcase-copy-stack {
-    min-height: 168px;
+  .stack-card .h2 {
+    font-size: 25px;
   }
 
-  .showcase-copy .h2 {
-    font-size: 26px;
-  }
-
-  .showcase-copy .chapter-note {
+  .stack-card .chapter-note {
     margin-top: 10px;
     font-size: 14px;
     line-height: 1.45;
   }
 
-  .showcase-stage {
-    min-height: 0;
-    padding: 18px 16px;
-  }
-
   .phone--stacked {
-    width: min(44vw, 195px);
+    width: min(46vw, 196px);
   }
 
   .hero-card {

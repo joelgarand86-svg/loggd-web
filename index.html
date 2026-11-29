@@ -98,87 +98,29 @@
         </div>
       </section>
 
-      <!-- Sticky Stacked Feature Showcase (bidirectional scroll down & back up) -->
-      <section class="showcase" id="showcase" aria-label="App-Funktionen">
-        <span class="showcase-anchor" id="kalender" style="top: 0%"></span>
-        <span class="showcase-anchor" id="erfassung" style="top: 25%"></span>
-        <span class="showcase-anchor" id="finanzen" style="top: 50%"></span>
-        <span class="showcase-anchor" id="live" style="top: 75%"></span>
-
-        <div class="showcase-sticky">
-          <div class="wrap">
-            <div class="showcase-grid">
-              <div class="showcase-left">
-                <div class="showcase-progress" aria-hidden="true">
-                  <span class="showcase-step-num" id="showcase-num">01 / 04</span>
-                  <div class="showcase-dots">
-                    <button type="button" class="showcase-dot is-active" data-step="0" aria-label="Kalender"></button>
-                    <button type="button" class="showcase-dot" data-step="1" aria-label="Schichten"></button>
-                    <button type="button" class="showcase-dot" data-step="2" aria-label="Finanzen"></button>
-                    <button type="button" class="showcase-dot" data-step="3" aria-label="Live-Modus"></button>
-                  </div>
+      <!-- Physical Sticky Stacked Feature Cards (pile up on scroll, peel back on scroll up) -->
+      <section class="stack-section" id="showcase" aria-label="App-Funktionen">
+        <div class="wrap">
+          <div class="stack-list">
+            <article class="stack-card motion-card" id="kalender" style="--i: 0">
+              <div class="stack-card-grid">
+                <div>
+                  <span class="stack-index">01 / 04</span>
+                  <p class="eyebrow">Kalender</p>
+                  <h2 class="h2">
+                    Dein Monat auf einen Blick.
+                    <span class="muted">Sieh sofort, wann du arbeitest und wann du frei hast.</span>
+                  </h2>
+                  <p class="chapter-note">
+                    <strong>Schneller planen mit Vorlagen.</strong> Wiederkehrende Schichten legst du
+                    einmal an. Mit loggd+ importierst du auch ICS-Dienstpläne direkt aus der Arbeit oder
+                    synchronisierst mit Apple Kalender.
+                  </p>
                 </div>
-
-                <div class="showcase-copy-stack">
-                  <div class="showcase-copy is-active" data-step="0">
-                    <p class="eyebrow">Kalender</p>
-                    <h2 class="h2">
-                      Dein Monat auf einen Blick.
-                      <span class="muted">Sieh sofort, wann du arbeitest und wann du frei hast.</span>
-                    </h2>
-                    <p class="chapter-note">
-                      <strong>Schneller planen mit Vorlagen.</strong> Wiederkehrende Schichten legst du
-                      einmal an. Mit loggd+ importierst du auch ICS-Dienstpläne direkt aus der Arbeit oder
-                      synchronisierst mit Apple Kalender.
-                    </p>
-                  </div>
-
-                  <div class="showcase-copy is-next" data-step="1">
-                    <p class="eyebrow">Schichten</p>
-                    <h2 class="h2">
-                      In Sekunden eingetragen.
-                      <span class="muted">Start, Ende, Pause und Einsatzort wählen, fertig.</span>
-                    </h2>
-                    <p class="chapter-note">
-                      <strong>Passt zu deinem Job.</strong> Egal ob Teilzeit, Minijob, kurzfristige
-                      Beschäftigung oder Promotion: Trinkgeld, Provision, Spesen und Fahrtkosten hängen
-                      direkt an der Schicht.
-                    </p>
-                  </div>
-
-                  <div class="showcase-copy is-next" data-step="2">
-                    <p class="eyebrow">Finanzen</p>
-                    <h2 class="h2">
-                      Brutto, Netto &amp; Zuschläge.
-                      <span class="muted">Ohne Excel-Tabelle wissen, was am Ende übrig bleibt.</span>
-                    </h2>
-                    <p class="chapter-note">
-                      <strong>Woche, Monat und Jahr.</strong> Nacht-, Sonntags- und Feiertagszuschläge,
-                      Steuerklasse und Minijob-Grenzen rechnet loggd automatisch mit.
-                    </p>
-                  </div>
-
-                  <div class="showcase-copy is-next" data-step="3">
-                    <p class="eyebrow">Live-Modus</p>
-                    <h2 class="h2">
-                      Läuft während der Schicht mit.
-                      <span class="muted">Ein Tap zum Starten. Zeit und Verdienst zählen live hoch.</span>
-                    </h2>
-                    <p class="chapter-note">
-                      <strong>Trinkgeld und Provision direkt dazu.</strong> Pausiere jederzeit während der
-                      Schicht. Mit loggd+ siehst du den Live-Stand auch auf dem Sperrbildschirm, in der
-                      Dynamic Island und als Widget.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="showcase-stage motion-card">
-                <div class="phone phone--stacked">
-                  <div class="phone-screen-stack">
+                <div class="stack-phone-wrap">
+                  <div class="phone phone--stacked">
                     <img
-                      class="phone-screen is-active"
-                      data-step="0"
+                      class="phone-screen"
                       src="assets/02_kalender.webp"
                       alt="loggd Monatskalender mit geplanten Schichten"
                       width="640"
@@ -186,8 +128,37 @@
                       loading="lazy"
                     />
                     <img
-                      class="phone-screen is-next"
-                      data-step="1"
+                      class="phone-bezel"
+                      src="assets/bezel-silver.webp"
+                      alt=""
+                      width="735"
+                      height="1500"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card motion-card" id="erfassung" style="--i: 1">
+              <div class="stack-card-grid">
+                <div>
+                  <span class="stack-index">02 / 04</span>
+                  <p class="eyebrow">Schichten</p>
+                  <h2 class="h2">
+                    In Sekunden eingetragen.
+                    <span class="muted">Start, Ende, Pause und Einsatzort wählen, fertig.</span>
+                  </h2>
+                  <p class="chapter-note">
+                    <strong>Passt zu deinem Job.</strong> Egal ob Teilzeit, Minijob, kurzfristige
+                    Beschäftigung oder Promotion: Trinkgeld, Provision, Spesen und Fahrtkosten hängen
+                    direkt an der Schicht.
+                  </p>
+                </div>
+                <div class="stack-phone-wrap">
+                  <div class="phone phone--stacked">
+                    <img
+                      class="phone-screen"
                       src="assets/03_schichten.webp"
                       alt="loggd Schichterfassung mit Startzeit, Pause und Projektzuordnung"
                       width="640"
@@ -195,8 +166,36 @@
                       loading="lazy"
                     />
                     <img
-                      class="phone-screen is-next"
-                      data-step="2"
+                      class="phone-bezel"
+                      src="assets/bezel-silver.webp"
+                      alt=""
+                      width="735"
+                      height="1500"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card motion-card" id="finanzen" style="--i: 2">
+              <div class="stack-card-grid">
+                <div>
+                  <span class="stack-index">03 / 04</span>
+                  <p class="eyebrow">Finanzen</p>
+                  <h2 class="h2">
+                    Brutto, Netto &amp; Zuschläge.
+                    <span class="muted">Ohne Excel-Tabelle wissen, was am Ende übrig bleibt.</span>
+                  </h2>
+                  <p class="chapter-note">
+                    <strong>Woche, Monat und Jahr.</strong> Nacht-, Sonntags- und Feiertagszuschläge,
+                    Steuerklasse und Minijob-Grenzen rechnet loggd automatisch mit.
+                  </p>
+                </div>
+                <div class="stack-phone-wrap">
+                  <div class="phone phone--stacked">
+                    <img
+                      class="phone-screen"
                       src="assets/04_finanzen.webp"
                       alt="loggd Finanzen-Übersicht mit Brutto, Netto und Zuschlägen"
                       width="640"
@@ -204,26 +203,55 @@
                       loading="lazy"
                     />
                     <img
-                      class="phone-screen is-next"
-                      data-step="3"
+                      class="phone-bezel"
+                      src="assets/bezel-silver.webp"
+                      alt=""
+                      width="735"
+                      height="1500"
+                      loading="lazy"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="stack-card motion-card" id="live" style="--i: 3">
+              <div class="stack-card-grid">
+                <div>
+                  <span class="stack-index">04 / 04</span>
+                  <p class="eyebrow">Live-Modus</p>
+                  <h2 class="h2">
+                    Läuft während der Schicht mit.
+                    <span class="muted">Ein Tap zum Starten. Zeit und Verdienst zählen live hoch.</span>
+                  </h2>
+                  <p class="chapter-note">
+                    <strong>Trinkgeld und Provision direkt dazu.</strong> Pausiere jederzeit während der
+                    Schicht. Mit loggd+ siehst du den Live-Stand auch auf dem Sperrbildschirm, in der
+                    Dynamic Island und als Widget.
+                  </p>
+                </div>
+                <div class="stack-phone-wrap">
+                  <div class="phone phone--stacked">
+                    <img
+                      class="phone-screen"
                       src="assets/05_live_widgets.webp"
                       alt="loggd Live-Modus, Dynamic Island und Home-Screen-Widgets"
                       width="640"
                       height="1391"
                       loading="lazy"
                     />
+                    <img
+                      class="phone-bezel"
+                      src="assets/bezel-silver.webp"
+                      alt=""
+                      width="735"
+                      height="1500"
+                      loading="lazy"
+                    />
                   </div>
-                  <img
-                    class="phone-bezel"
-                    src="assets/bezel-silver.webp"
-                    alt=""
-                    width="735"
-                    height="1500"
-                    loading="lazy"
-                  />
                 </div>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>

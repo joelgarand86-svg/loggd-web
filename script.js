@@ -59,87 +59,70 @@ if (isTouchDevice) {
   let lastHaptic = 0;
   triggerHaptic = () => {
     const now = performance.now();
-    if (now - lastHaptic < 75) return;
+    if (now - lastHaptic < 70) return;
     lastHaptic = now;
     if (typeof navigator.vibrate === "function") {
-      navigator.vibrate(6);
+      navigator.vibrate(7);
     } else {
       hapticLabel.click();
     }
   };
 
   document
-    .querySelectorAll(
-      ".tile, .dark-tile, .qa summary, .btn, .loggd-plus-pill, .showcase-dot"
-    )
+    .querySelectorAll(".tile, .dark-tile, .qa summary, .btn, .loggd-plus-pill")
     .forEach((el) => {
       el.addEventListener("click", triggerHaptic, { passive: true });
     });
 }
 
-// Sticky Stacked iPhone Showcase — scrolls forward & seamlessly back up
-const showcase = document.getElementById("showcase");
-if (showcase) {
-  const copies = Array.from(showcase.querySelectorAll(".showcase-copy"));
-  const screens = Array.from(showcase.querySelectorAll(".phone-screen"));
-  const dots = Array.from(showcase.querySelectorAll(".showcase-dot"));
-  const numEl = document.getElementById("showcase-num");
-  const total = copies.length;
-  let activeStep = 0;
+// Physical Sticky Card Stack — cards scale & dim behind incoming card + haptic on each transition
+const stackCards = Array.from(document.querySelectorAll(".stack-card"));
+if (stackCards.length > 0 && prefersNoReducedMotion) {
+  let activeFront = 0;
+  let stackTicking = false;
 
-  const setStep = (idx) => {
-    const clamped = Math.max(0, Math.min(total - 1, idx));
-    if (clamped === activeStep) return;
-    activeStep = clamped;
-    if (numEl) numEl.textContent = `0${clamped + 1} / 0${total}`;
+  const updateStack = () => {
+    stackTicking = false;
+    const rects = stackCards.map((c) => c.getBoundingClientRect());
+    let frontIdx = 0;
 
-    const applyState = (list) => {
-      list.forEach((el, i) => {
-        el.classList.toggle("is-active", i === clamped);
-        el.classList.toggle("is-prev", i < clamped);
-        el.classList.toggle("is-next", i > clamped);
-      });
-    };
-
-    applyState(copies);
-    applyState(screens);
-    dots.forEach((d, i) => d.classList.toggle("is-active", i === clamped));
-  };
-
-  // Allow clicking step dots to jump straight to that step
-  dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => {
-      const top = showcase.offsetTop;
-      const scrollable = Math.max(1, showcase.offsetHeight - window.innerHeight);
-      const targetY = top + (i / (total - 1)) * scrollable;
-      window.scrollTo({
-        top: targetY,
-        behavior: prefersNoReducedMotion ? "smooth" : "auto",
-      });
-    });
-  });
-
-  let scrollTicking = false;
-  const updateShowcase = () => {
-    scrollTicking = false;
-    const rect = showcase.getBoundingClientRect();
-    const scrollable = Math.max(1, showcase.offsetHeight - window.innerHeight);
-    const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
-    const step = Math.min(total - 1, Math.floor(progress * total));
-    setStep(step);
-  };
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!scrollTicking) {
-        scrollTicking = true;
-        requestAnimationFrame(updateShowcase);
+    for (let i = 0; i < stackCards.length; i++) {
+      // Determine how much the next card(s) have covered this card
+      let overlapSum = 0;
+      for (let j = i + 1; j < stackCards.length; j++) {
+        const dist = rects[j].top - rects[i].top;
+        const span = Math.max(220, rects[i].height * 0.72);
+        const progress = Math.max(0, Math.min(1, 1 - dist / span));
+        overlapSum += progress;
       }
-    },
-    { passive: true }
-  );
-  updateShowcase();
+
+      const scale = Math.max(0.86, 1 - overlapSum * 0.048);
+      const bright = Math.max(0.76, 1 - overlapSum * 0.075);
+      stackCards[i].style.setProperty("--stack-scale", scale.toFixed(4));
+      stackCards[i].style.setProperty("--stack-bright", bright.toFixed(4));
+
+      // Card is considered frontmost once it arrives near its sticky top
+      if (rects[i].top <= 160 + i * 16) {
+        frontIdx = i;
+      }
+    }
+
+    if (frontIdx !== activeFront) {
+      activeFront = frontIdx;
+      triggerHaptic();
+    }
+  };
+
+  const requestStackUpdate = () => {
+    if (!stackTicking) {
+      stackTicking = true;
+      requestAnimationFrame(updateStack);
+    }
+  };
+
+  window.addEventListener("scroll", requestStackUpdate, { passive: true });
+  window.addEventListener("touchmove", requestStackUpdate, { passive: true });
+  updateStack();
 }
 
 // Choreographed Staggered Scroll Animations (Hero, Bentos, Privacy, FAQ)
@@ -209,7 +192,8 @@ if (prefersNoReducedMotion) {
   observeGroup(faqRows, "0px 0px -5% 0px");
 }
 
-// Trailing cursor / finger spotlight on ALL large cards (.motion-card) — Desktop + iPhone
+// Trailing cursor / finger spotlight on ALL large cards (.motion-card)
+// On iPhone: brief hold (120ms) or horizontal drag locks page scroll so you can glide freely in 360°
 if (prefersNoReducedMotion) {
   document.querySelectorAll(".motion-card").forEach((card) => {
     let targetX = 0;
@@ -279,14 +263,27 @@ if (prefersNoReducedMotion) {
       if (e.pointerType === "mouse") endSoon(0);
     });
 
-    // iPhone / Touch: visible chrome glow follows finger + fades smoothly after lift
+    // iPhone / Touch: brief hold or horizontal move locks vertical scroll for 360° spotlight motion
+    let touchLocked = false;
+    let holdTimer = 0;
+    let startX = 0;
+    let startY = 0;
+
     card.addEventListener(
       "touchstart",
       (e) => {
+        if (e.target.closest("a, button, summary")) return;
         const t = e.touches[0];
         if (!t) return;
+        startX = t.clientX;
+        startY = t.clientY;
+        touchLocked = false;
         startAt(t.clientX, t.clientY);
-        triggerHaptic();
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => {
+          touchLocked = true;
+          triggerHaptic();
+        }, 120);
       },
       { passive: true }
     );
@@ -296,13 +293,37 @@ if (prefersNoReducedMotion) {
       (e) => {
         const t = e.touches[0];
         if (!t) return;
+        const dx = Math.abs(t.clientX - startX);
+        const dy = Math.abs(t.clientY - startY);
+
+        if (!touchLocked) {
+          if (dx > 8 && dx > dy) {
+            // Horizontal drag enters locked motion mode immediately
+            clearTimeout(holdTimer);
+            touchLocked = true;
+            triggerHaptic();
+          } else if (dy > 10) {
+            // Quick vertical swipe = normal page scroll
+            clearTimeout(holdTimer);
+          }
+        }
+
+        if (touchLocked) {
+          e.preventDefault();
+        }
         moveTo(t.clientX, t.clientY);
       },
-      { passive: true }
+      { passive: false }
     );
 
-    card.addEventListener("touchend", () => endSoon(550), { passive: true });
-    card.addEventListener("touchcancel", () => endSoon(550), { passive: true });
+    const endTouch = () => {
+      clearTimeout(holdTimer);
+      touchLocked = false;
+      endSoon(450);
+    };
+
+    card.addEventListener("touchend", endTouch, { passive: true });
+    card.addEventListener("touchcancel", endTouch, { passive: true });
   });
 }
 
