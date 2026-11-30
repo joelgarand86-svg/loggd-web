@@ -334,7 +334,7 @@ if (
   });
 }
 
-// Launch Waitlist Form (sends directly to support@loggd.de via FormSubmit)
+// Launch Waitlist Form (sends directly to joelgarand@yahoo.de via FormSubmit)
 const waitlistForm = document.getElementById("waitlist-form");
 const waitlistEmail = document.getElementById("waitlist-email");
 const waitlistStatus = document.getElementById("waitlist-status");
@@ -362,7 +362,7 @@ if (waitlistForm && waitlistEmail && waitlistStatus) {
     triggerHaptic();
 
     try {
-      const res = await fetch("https://formsubmit.co/ajax/support@loggd.de", {
+      const res = await fetch("https://formsubmit.co/ajax/joelgarand@yahoo.de", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
