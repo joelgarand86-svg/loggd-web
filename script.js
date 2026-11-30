@@ -362,21 +362,23 @@ if (waitlistForm && waitlistEmail && waitlistStatus) {
     triggerHaptic();
 
     try {
-      const formData = new FormData();
-      formData.append("email", email);
-      formData.append("_subject", "loggd.de — Neue Start-Benachrichtigung");
-      formData.append("_template", "table");
-      formData.append("_captcha", "false");
-
-      const res = await fetch("https://formsubmit.co/ajax/joelgarand@yahoo.de", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { Accept: "application/json" },
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "46b15771-ef5c-4485-8480-699507a6f138",
+          subject: "loggd.de — Neue Start-Benachrichtigung",
+          from_name: "loggd.de",
+          email,
+          message: `Neue Wartelisten-Anmeldung auf loggd.de: ${email}`,
+        }),
       });
 
       const data = await res.json().catch(() => ({}));
-      const ok = res.ok && (data.success === "true" || data.success === true);
-      if (!ok) {
+      if (!res.ok || !data.success) {
         throw new Error(data.message || "request failed");
       }
 
