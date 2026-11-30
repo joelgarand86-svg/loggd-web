@@ -1387,7 +1387,90 @@ main {
   }
 
   .nav {
+    height: 58px;
     padding: 0 12px;
+  }
+
+  main {
+    padding-top: calc(64px + env(safe-area-inset-top, 0px));
+  }
+
+  .hero {
+    padding-top: 8px;
+    padding-bottom: 16px;
+  }
+
+  .hero-grid {
+    gap: 18px;
+  }
+
+  .display {
+    font-size: 33px;
+    line-height: 1.06;
+  }
+
+  .lead {
+    font-size: 16px;
+    line-height: 1.38;
+    margin-top: 10px;
+  }
+
+  .hero-actions {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .hero-actions .status-badge,
+  .hero-actions .btn {
+    flex: 1 1 0;
+    height: 40px;
+    padding: 0 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .hero-meta {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .waitlist-card {
+    border-radius: 24px;
+    padding: 18px 16px;
+  }
+
+  .waitlist-card .eyebrow {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .waitlist-card .h3 {
+    font-size: 20px;
+  }
+
+  .waitlist-desc {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .waitlist-form {
+    margin-top: 14px;
+    gap: 8px;
+  }
+
+  .waitlist-input {
+    height: 44px;
+  }
+
+  .waitlist-submit {
+    height: 44px;
+  }
+
+  .waitlist-legal {
+    margin-top: 10px;
+    font-size: 12px;
   }
 
   .nav-desktop-only {

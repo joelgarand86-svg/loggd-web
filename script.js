@@ -362,21 +362,23 @@ if (waitlistForm && waitlistEmail && waitlistStatus) {
     triggerHaptic();
 
     try {
+      const formData = new FormData();
+      formData.append("email", email);
+      formData.append("_subject", "loggd.de — Neue Start-Benachrichtigung");
+      formData.append("_template", "table");
+      formData.append("_captcha", "false");
+
       const res = await fetch("https://formsubmit.co/ajax/joelgarand@yahoo.de", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          email,
-          _subject: "loggd.de — Neue Start-Benachrichtigung",
-          _template: "table",
-          _captcha: "false",
-        }),
+        headers: { Accept: "application/json" },
+        body: formData,
       });
 
-      if (!res.ok) throw new Error("request failed");
+      const data = await res.json().catch(() => ({}));
+      const ok = res.ok && (data.success === "true" || data.success === true);
+      if (!ok) {
+        throw new Error(data.message || "request failed");
+      }
 
       waitlistForm.reset();
       waitlistStatus.textContent =
