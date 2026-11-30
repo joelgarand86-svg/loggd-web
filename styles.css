@@ -687,14 +687,14 @@ main {
 .stack-list {
   display: flex;
   flex-direction: column;
-  gap: 28vh;
-  padding-bottom: 65vh;
+  gap: 24vh;
+  padding-bottom: 12vh;
 }
 
 .stack-card {
   position: -webkit-sticky;
   position: sticky;
-  top: calc(74px + var(--i, 0) * 14px);
+  top: calc(96px + var(--i, 0) * 14px);
   z-index: calc(1 + var(--i, 0));
   border-radius: 36px;
   padding: clamp(28px, 4.5vw, 52px);
@@ -756,7 +756,11 @@ main {
 
 /* Native iOS 26 Bento Panel */
 .bento-section {
-  padding-top: clamp(96px, 12vw, 160px);
+  padding-top: clamp(72px, 9vw, 120px);
+}
+
+#native.bento-section {
+  padding-top: clamp(40px, 5vw, 72px);
 }
 
 .bento-light {
@@ -1003,6 +1007,88 @@ main {
   line-height: 1.5;
   color: var(--grey);
   margin: 0;
+}
+
+/* loggd+ Pricing Bar */
+.plus-pricing {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.price-card {
+  border-radius: 22px;
+  padding: 22px 24px;
+  background: var(--tile-bg);
+  border: 1px solid var(--hair);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.price-card--best {
+  border-color: var(--accent);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+
+.price-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.price-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.price-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.price-amount {
+  text-align: right;
+}
+
+.price-val {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.price-unit {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--grey);
+}
+
+.price-strike {
+  font-size: 13px;
+  color: var(--grey2);
+  text-decoration: line-through;
+  margin-right: 6px;
+}
+
+.price-footnote {
+  margin: 14px 0 0;
 }
 
 /* FAQ Accordion */
@@ -1318,12 +1404,12 @@ main {
   }
 
   .stack-list {
-    gap: 110px;
-    padding-bottom: 55vh;
+    gap: 100px;
+    padding-bottom: 8vh;
   }
 
   .stack-card {
-    top: calc(64px + var(--i, 0) * 10px);
+    top: calc(82px + var(--i, 0) * 10px);
     padding: 20px 18px 22px;
     border-radius: 28px;
     height: auto;
@@ -1479,6 +1565,7 @@ main {
 
   .tile-grid,
   .dark-tiles,
+  .plus-pricing,
   .footer-grid {
     grid-template-columns: 1fr;
   }
