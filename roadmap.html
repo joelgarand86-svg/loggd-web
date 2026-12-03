@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Roadmap — loggd</title>
+    <meta
+      name="description"
+      content="Welche Funktionen für loggd als Nächstes geplant sind, woran gerade gearbeitet wird und was schon fertig ist."
+    />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css?v=14" />
+  </head>
+  <body>
+    <div class="nav-wrap">
+      <header class="nav" id="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-icon">
+            <picture>
+              <source srcset="assets/icon-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img src="assets/icon-light.webp" alt="" width="28" height="28" />
+            </picture>
+          </span>
+          <span>loggd</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigation">
+          <a class="nav-link" href="changelog.html">Changelog</a>
+          <a class="nav-link" href="index.html">Startseite</a>
+        </nav>
+      </header>
+    </div>
+
+    <main class="wrap page-main">
+      <div class="page-head">
+        <p class="eyebrow">Roadmap</p>
+        <h1>Was als Nächstes ansteht.</h1>
+        <p class="lead">
+          Live aus der App-Roadmap: Sieh dir an, woran gerade gearbeitet wird, welche Ideen geprüft
+          werden und was bereits umgesetzt ist.
+        </p>
+        <p class="page-note">
+          Stimmen abgeben kannst du direkt in der iOS-App unter Optionen → Roadmap.
+        </p>
+      </div>
+
+      <div class="filter-pills" role="tablist" aria-label="Status filtern">
+        <button class="filter-pill is-active" type="button" data-status="all">Alle</button>
+        <button class="filter-pill" type="button" data-status="in_progress">In Arbeit</button>
+        <button class="filter-pill" type="button" data-status="planned">Wird geprüft</button>
+        <button class="filter-pill" type="button" data-status="done">Fertig</button>
+      </div>
+
+      <div class="entry-stack" id="roadmap-list" aria-live="polite">
+        <div class="empty-state">Roadmap wird geladen …</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: 0">
+          <span class="meta">© 2026 loggd · loggd.de</span>
+          <span class="meta">
+            <a href="index.html">Startseite</a> ·
+            <a href="changelog.html">Changelog</a> ·
+            <a href="/datenschutz">Datenschutz</a> ·
+            <a href="/agb">AGB</a> ·
+            <a href="support.html">Support</a> ·
+            <a href="impressum.html">Impressum</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js?v=12" defer></script>
+    <script>
+      (function () {
+        const SUPABASE_URL = "https://ugylvqznwopwryjxkgnc.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_JC6Hght1AqMJ5c6MweBwOw_VjAEMbt7";
+        const ENDPOINT =
+          SUPABASE_URL +
+          "/rest/v1/roadmap_items?select=id,created_at,title,description,category,status,image_url,fertig_ab,votes:roadmap_votes(count)&hidden=eq.false&order=created_at.asc";
+
+        const listEl = document.getElementById("roadmap-list");
+        const buttons = Array.from(document.querySelectorAll(".filter-pill"));
+        let allItems = [];
+        let activeStatus = "all";
+
+        const statusLabel = {
+          in_progress: "In Arbeit",
+          planned: "Wird geprüft",
+          done: "Fertig",
+        };
+
+        const statusOrder = {
+          in_progress: 0,
+          planned: 1,
+          done: 2,
+        };
+
+        const categoryLabel = {
+          feature: "Funktion",
+          idea: "Idee",
+          bug: "Fehlerbehebung",
+          design: "Design",
+          improvement: "Verbesserung",
+        };
+
+        function voteCount(item) {
+          if (Array.isArray(item.votes) && item.votes.length > 0 && typeof item.votes[0].count === "number") {
+            return item.votes[0].count;
+          }
+          return 0;
+        }
+
+        function render() {
+          listEl.textContent = "";
+          const filtered = allItems
+            .filter((item) => activeStatus === "all" || item.status === activeStatus)
+            .slice()
+            .sort((a, b) => {
+              const sa = statusOrder[a.status] ?? 9;
+              const sb = statusOrder[b.status] ?? 9;
+              if (sa !== sb) return sa - sb;
+              return voteCount(b) - voteCount(a);
+            });
+
+          if (!filtered.length) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            empty.textContent = "Keine Einträge in diesem Status vorhanden.";
+            listEl.appendChild(empty);
+            return;
+          }
+
+          filtered.forEach((item) => {
+            const card = document.createElement("article");
+            card.className = "entry-card";
+
+            const head = document.createElement("div");
+            head.className = "entry-head";
+
+            const badges = document.createElement("div");
+            badges.className = "entry-badges";
+
+            const statusBadge = document.createElement("span");
+            const st = item.status || "planned";
+            statusBadge.className = "pill-badge pill-badge--" + (statusLabel[st] ? st : "planned");
+            statusBadge.textContent = statusLabel[st] || st;
+            badges.appendChild(statusBadge);
+
+            if (item.category) {
+              const catBadge = document.createElement("span");
+              catBadge.className = "pill-badge";
+              catBadge.textContent = categoryLabel[item.category] || item.category;
+              badges.appendChild(catBadge);
+            }
+
+            if (item.fertig_ab) {
+              const verBadge = document.createElement("span");
+              verBadge.className = "pill-badge";
+              verBadge.textContent = "Ab Version " + item.fertig_ab;
+              badges.appendChild(verBadge);
+            }
+
+            const votes = document.createElement("span");
+            votes.className = "roadmap-votes";
+            const count = voteCount(item);
+            votes.textContent = "▲ " + count + (count === 1 ? " Stimme" : " Stimmen");
+
+            head.appendChild(badges);
+            head.appendChild(votes);
+            card.appendChild(head);
+
+            const title = document.createElement("h2");
+            title.className = "entry-title";
+            title.textContent = item.title || "";
+            card.appendChild(title);
+
+            if (item.description) {
+              const desc = document.createElement("p");
+              desc.className = "entry-desc";
+              desc.textContent = item.description;
+              card.appendChild(desc);
+            }
+
+            if (item.image_url && /^https?:\/\//i.test(item.image_url)) {
+              const img = document.createElement("img");
+              img.className = "roadmap-img";
+              img.src = item.image_url;
+              img.alt = item.title || "Vorschau";
+              img.loading = "lazy";
+              card.appendChild(img);
+            }
+
+            listEl.appendChild(card);
+          });
+        }
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeStatus = btn.dataset.status || "all";
+            buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
+            render();
+          });
+        });
+
+        fetch(ENDPOINT, {
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: "Bearer " + SUPABASE_KEY,
+          },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then((data) => {
+            allItems = Array.isArray(data) ? data : [];
+            render();
+          })
+          .catch(() => {
+            listEl.textContent = "";
+            const err = document.createElement("div");
+            err.className = "empty-state";
+            err.textContent =
+              "Die Roadmap konnte gerade nicht geladen werden. Bitte versuche es gleich noch einmal.";
+            listEl.appendChild(err);
+          });
+      })();
+    </script>
+  </body>
+</html>

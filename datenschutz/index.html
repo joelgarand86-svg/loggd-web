@@ -1,125 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Datenschutzerklärung – loggd</title>
-  <style>
-    body { font-family: -apple-system, system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; line-height: 1.55; color: #1c1c1e; }
-    h1 { font-size: 1.8em; margin-bottom: 0.2em; }
-    h2 { font-size: 1.15em; margin-top: 1.8em; }
-    .stand { color: #6e6e73; font-size: 0.9em; }
-    nav a { margin-right: 14px; }
-  </style>
-</head>
-<body>
-  <nav><a href="../">loggd</a><a href="../agb/">AGB</a><a href="../datenschutz/">Datenschutz</a></nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Datenschutzerklärung — loggd</title>
+    <link rel="icon" href="../assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=14" />
+  </head>
+  <body>
+    <div class="nav-wrap">
+      <header class="nav" id="nav">
+        <a class="brand" href="../index.html">
+          <span class="brand-icon">
+            <picture>
+              <source srcset="../assets/icon-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img src="../assets/icon-light.webp" alt="" width="28" height="28" />
+            </picture>
+          </span>
+          <span>loggd</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigation">
+          <a class="nav-link" href="../index.html">Zurück zur Startseite</a>
+        </nav>
+      </header>
+    </div>
 
-  <h1>Datenschutzerklärung</h1>
-  <p class="stand">Stand: November 2026</p>
+    <main class="wrap legal-main">
+      <p class="eyebrow">Datenschutz</p>
+      <h1>Datenschutzerklärung</h1>
+      <p class="meta">Stand: November 2026 · Gilt für loggd.de und die iOS-App loggd</p>
 
-  <h2>1. Verantwortlicher</h2>
-  <p>
-    Joel Garand<br />
-    Burggrafenstraße 1<br />
-    40545 Düsseldorf<br />
-    E-Mail: <a href="mailto:support@loggd.de">support@loggd.de</a>
-  </p>
+      <h2>1. Verantwortlicher</h2>
+      <p>
+        Joel Garand<br />
+        Burggrafenstraße 1<br />
+        40545 Düsseldorf<br />
+        E-Mail: <a href="mailto:support@loggd.de">support@loggd.de</a>
+      </p>
 
-  <h2>2. Grundsätzliches</h2>
-  <p>
-    loggd ist eine iOS-App zur Erfassung von Schichten, Verdiensten und Ausgaben. Die App hat keine eigenen Server für deine Arbeitsdaten.
-    Deine Schichten, Jobs, Finanzen und Profilangaben werden in einer lokalen Datenbank auf deinem Gerät gespeichert.
-    Es gibt keine Analyse-, Werbe- oder Tracking-Werkzeuge.
-  </p>
+      <h2>2. Grundsätzliches</h2>
+      <p>
+        loggd ist eine iOS-App zur Erfassung von Schichten, Verdiensten und Ausgaben. Die App hat
+        keine eigenen Server für deine Arbeitsdaten. Deine Schichten, Jobs, Finanzen und
+        Profilangaben werden in einer lokalen Datenbank auf deinem Gerät gespeichert. Es gibt keine
+        Analyse-, Werbe- oder Tracking-Werkzeuge.
+      </p>
 
-  <h2>3. Welche Daten wann verarbeitet werden</h2>
+      <h2>3. Welche Daten wann verarbeitet werden</h2>
 
-  <h3>a) Lokale Nutzung auf dem Gerät</h3>
-  <p>
-    Schichten, Jobs, Ausgaben, Einstellungen und Berechnungen (Brutto, Netto, Steuern, Sozialversicherung) bleiben auf deinem Gerät.
-    Exporte (PDF, CSV, JSON) entstehen nur, wenn du sie selbst auslöst.
-    Die Kalender-Synchronisation schreibt nur dann Schichten in deinen Apple-Kalender, wenn du sie aktivierst.
-    Benachrichtigungen sind rein lokal. Face ID/Touch ID dient ausschließlich dem Sperren der App auf deinem Gerät.
-    Der Sichtschutz nutzt den Bewegungssensor deines Geräts nur lokal; es werden keine Bewegungsdaten übertragen.
-    Optionale Arbeitsort-Erinnerungen (Geofencing) nutzen deinen Standort ausschließlich lokal auf deinem Gerät; Standortdaten werden nicht an eigene Server übertragen.
-  </p>
+      <h3>a) Lokale Nutzung auf dem Gerät</h3>
+      <p>
+        Schichten, Jobs, Ausgaben, Einstellungen und Berechnungen (Brutto, Netto, Steuern,
+        Sozialversicherung) bleiben auf deinem Gerät. Exporte (PDF, CSV, JSON) entstehen nur, wenn
+        du sie selbst auslöst. Die Kalender-Synchronisation schreibt nur dann Schichten in deinen
+        Apple-Kalender, wenn du sie aktivierst. Benachrichtigungen sind rein lokal. Face ID/Touch
+        ID dient ausschließlich dem Sperren der App auf deinem Gerät. Der Sichtschutz nutzt den
+        Bewegungssensor deines Geräts nur lokal; es werden keine Bewegungsdaten übertragen. Optionale
+        Arbeitsort-Erinnerungen (Geofencing) nutzen deinen Standort ausschließlich lokal auf deinem
+        Gerät; Standortdaten werden nicht an eigene Server übertragen.
+      </p>
 
-  <h3>b) Anmeldung mit Apple &amp; iCloud-Sicherung</h3>
-  <p>
-    Wenn du dich mit deiner Apple-ID anmeldest, legt loggd eine Sicherungsdatei im iCloud-Konto deiner Apple-ID ab.
-    Diese Datei wird von Apple verarbeitet; der Betreiber hat keinen Zugriff darauf.
-    Um bei einer Kontolöschung deine Apple-Anmeldung vollständig bei Apple widerrufen zu können, tauscht bzw. widerruft die App das Apple-Token über eine zustandslose Supabase Edge Function (Hosting-Standort London, Vereinigtes Königreich, AWS-Region eu-west-2), die das Token unmittelbar an Apple weiterleitet und keinerlei Nutzerdaten speichert.
-    Im Modus „Lokal“ wird nichts in die iCloud geschrieben.
-  </p>
+      <h3>b) Anmeldung mit Apple &amp; iCloud-Sicherung</h3>
+      <p>
+        Wenn du dich mit deiner Apple-ID anmeldest, legt loggd eine Sicherungsdatei im
+        iCloud-Konto deiner Apple-ID ab. Diese Datei wird von Apple verarbeitet; der Betreiber hat
+        keinen Zugriff darauf. Um bei einer Kontolöschung deine Apple-Anmeldung vollständig bei
+        Apple widerrufen zu können, tauscht bzw. widerruft die App das Apple-Token über eine
+        zustandslose Supabase Edge Function (Hosting-Standort London, Vereinigtes Königreich,
+        AWS-Region eu-west-2), die das Token unmittelbar an Apple weiterleitet und keinerlei
+        Nutzerdaten speichert. Im Modus „Lokal“ wird nichts in die iCloud geschrieben.
+      </p>
 
-  <h3>c) Käufe und Abonnements</h3>
-  <p>
-    Käufe und Abonnements werden über Apple abgewickelt. Zahlungsdaten verarbeitet ausschließlich Apple.
-    loggd erhält lediglich die Information, ob ein Premium-Zugang besteht.
-  </p>
+      <h3>c) Käufe und Abonnements</h3>
+      <p>
+        Käufe und Abonnements werden über Apple abgewickelt. Zahlungsdaten verarbeitet
+        ausschließlich Apple. loggd erhält lediglich die Information, ob ein Premium-Zugang
+        besteht.
+      </p>
 
-  <h3>d) Firmenlogos</h3>
-  <p>
-    Wenn du für einen Job eine Firmen-Website angibst, lädt loggd das Logo über den Favicon-Dienst von Google (www.google.com).
-    Dabei wird die Domain der Firmen-Website an Google übermittelt. Persönliche Daten werden dabei nicht übermittelt.
-  </p>
+      <h3>d) Firmenlogos</h3>
+      <p>
+        Wenn du für einen Job eine Firmen-Website angibst, lädt loggd das Logo über den
+        Favicon-Dienst von Google (www.google.com). Dabei wird die Domain der Firmen-Website an
+        Google übermittelt. Persönliche Daten werden dabei nicht übermittelt.
+      </p>
 
-  <h3>e) Firmensuche</h3>
-  <p>
-    Wenn du bei der Firmensuche einen Namen eingibst, wird dieser Suchbegriff an DuckDuckGo (html.duckduckgo.com) übermittelt, um Treffer zu finden.
-    Schichten, Finanzen und Profilangaben werden dabei nicht übermittelt.
-  </p>
+      <h3>e) Firmensuche</h3>
+      <p>
+        Wenn du bei der Firmensuche einen Namen eingibst, wird dieser Suchbegriff an DuckDuckGo
+        (html.duckduckgo.com) übermittelt, um Treffer zu finden. Schichten, Finanzen und
+        Profilangaben werden dabei nicht übermittelt.
+      </p>
 
-  <h3>f) Feedback-Meldungen und Roadmap-Stimmen</h3>
-  <p>
-    Wenn du eine Meldung (Fehler, Feedback oder Idee) absendest, werden folgende Daten an den Dienst Supabase übermittelt
-    (Supabase Inc., Hosting-Standort London, Vereinigtes Königreich, AWS-Region eu-west-2; Datentransfer auf Grundlage des Angemessenheitsbeschlusses der EU-Kommission nach Art. 45 DSGVO):
-  </p>
-  <ul>
-    <li>Text deiner Meldung und die gewählte Kategorie,</li>
-    <li>Geräteangaben: Gerätemodell, iOS-Version und App-Version,</li>
-    <li>eine zufällige Geräte-ID aus der iOS-Keychain deines Geräts (keine Apple-ID, keine Telefonnummer),</li>
-    <li>optional ein Screenshot, den du mitsendest.</li>
-  </ul>
-  <p>
-    Wenn du in der Roadmap für Funktionen abstimmst, wird deine Stimme zusammen mit einer separaten zufälligen Geräte-ID (ebenfalls in der iOS-Keychain) bei Supabase gespeichert, damit pro Gerät nur einmal abgestimmt werden kann.
-  </p>
-  <p>
-    Der Betreiber sieht gesendete Meldungen und kann darauf antworten; die Antwort wird dir in der App angezeigt.
-    Schichten, Verdienste und Finanzdaten werden dabei nicht übertragen. Wenn du keine Daten übermitteln möchtest, sende keine Meldung ab und stimme nicht in der Roadmap ab.
-  </p>
-  <p>
-    Wenn du in der App unter <em>Optionen → Konto &amp; alle Daten löschen</em> deine Daten löschst, werden deine von diesem Gerät gesendeten Feedback-Meldungen (einschließlich Antworten) sowie deine Roadmap-Stimmen automatisch bei Supabase gelöscht. Unabhängig davon kannst du jederzeit die Löschung gesendeter Meldungen oder Screenshots per E-Mail an <a href="mailto:support@loggd.de">support@loggd.de</a> verlangen. Abgeschlossene Feedback-Meldungen und zugehörige Screenshots werden spätestens 12 Monate nach Abschluss des Tickets gelöscht.
-  </p>
+      <h3>f) Feedback-Meldungen und Roadmap-Stimmen</h3>
+      <p>
+        Wenn du eine Meldung (Fehler, Feedback oder Idee) absendest, werden folgende Daten an den
+        Dienst Supabase übermittelt (Supabase Inc., Hosting-Standort London, Vereinigtes Königreich,
+        AWS-Region eu-west-2; Datentransfer auf Grundlage des Angemessenheitsbeschlusses der
+        EU-Kommission nach Art. 45 DSGVO):
+      </p>
+      <ul>
+        <li>Text deiner Meldung und die gewählte Kategorie,</li>
+        <li>Geräteangaben: Gerätemodell, iOS-Version und App-Version,</li>
+        <li>
+          eine zufällige Geräte-ID aus der iOS-Keychain deines Geräts (keine Apple-ID, keine
+          Telefonnummer),
+        </li>
+        <li>optional ein Screenshot, den du mitsendest.</li>
+      </ul>
+      <p>
+        Wenn du in der Roadmap für Funktionen abstimmst, wird deine Stimme zusammen mit einer
+        separaten zufälligen Geräte-ID (ebenfalls in der iOS-Keychain) bei Supabase gespeichert,
+        damit pro Gerät nur einmal abgestimmt werden kann.
+      </p>
+      <p>
+        Der Betreiber sieht gesendete Meldungen und kann darauf antworten; die Antwort wird dir in
+        der App angezeigt. Schichten, Verdienste und Finanzdaten werden dabei nicht übertragen. Wenn
+        du keine Daten übermitteln möchtest, sende keine Meldung ab und stimme nicht in der Roadmap
+        ab.
+      </p>
+      <p>
+        Wenn du in der App unter <em>Optionen → Konto &amp; alle Daten löschen</em> deine Daten
+        löschst, werden deine von diesem Gerät gesendeten Feedback-Meldungen (einschließlich
+        Antworten) sowie deine Roadmap-Stimmen automatisch bei Supabase gelöscht. Unabhängig davon
+        kannst du jederzeit die Löschung gesendeter Meldungen oder Screenshots per E-Mail an
+        <a href="mailto:support@loggd.de">support@loggd.de</a> verlangen. Abgeschlossene
+        Feedback-Meldungen und zugehörige Screenshots werden spätestens 12 Monate nach Abschluss des
+        Tickets gelöscht.
+      </p>
 
-  <h2>4. Weitergabe an Dritte</h2>
-  <p>
-    Eine Weitergabe deiner Daten an Dritte findet nur in den oben genannten Fällen statt (Apple, Google-Favicon-Dienst, DuckDuckGo, Supabase).
-    Eine Übermittlung in Staaten außerhalb der EU erfolgt nur, soweit die genannten Dienste dies für ihren Betrieb erfordern.
-  </p>
+      <h2>4. Weitergabe an Dritte</h2>
+      <p>
+        Eine Weitergabe deiner Daten an Dritte findet nur in den oben genannten Fällen statt (Apple,
+        Google-Favicon-Dienst, DuckDuckGo, Supabase). Eine Übermittlung in Staaten außerhalb der EU
+        erfolgt nur, soweit die genannten Dienste dies für ihren Betrieb erfordern.
+      </p>
 
-  <h2>5. Rechtsgrundlagen</h2>
-  <p>
-    Soweit personenbezogene Daten über Feedback-Meldungen verarbeitet werden, erfolgt dies auf Grundlage deiner Einwilligung durch das aktive Absenden (Art. 6 Abs. 1 lit. a DSGVO) bzw. zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b DSGVO).
-    Für die übrigen Funktionen ist die Verarbeitung auf dem Gerät erforderlich, um dir die App bereitzustellen (Art. 6 Abs. 1 lit. b DSGVO).
-  </p>
+      <h2>5. Rechtsgrundlagen</h2>
+      <p>
+        Soweit personenbezogene Daten über Feedback-Meldungen verarbeitet werden, erfolgt dies auf
+        Grundlage deiner Einwilligung durch das aktive Absenden (Art. 6 Abs. 1 lit. a DSGVO) bzw.
+        zur Bearbeitung deiner Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Für die übrigen Funktionen ist
+        die Verarbeitung auf dem Gerät erforderlich, um dir die App bereitzustellen (Art. 6 Abs. 1
+        lit. b DSGVO).
+      </p>
 
-  <h2>6. Deine Rechte</h2>
-  <p>
-    Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO).
-    Zur Ausübung wende dich an support@loggd.de.
-    Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.
-  </p>
+      <h2>6. Deine Rechte</h2>
+      <p>
+        Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+        Datenübertragbarkeit und Widerspruch (Art. 15 bis 21 DSGVO). Zur Ausübung wende dich an
+        <a href="mailto:support@loggd.de">support@loggd.de</a>. Du hast außerdem das Recht, dich bei
+        einer Datenschutz-Aufsichtsbehörde zu beschweren, z. B. bei der Landesbeauftragten für
+        Datenschutz und Informationsfreiheit Nordrhein-Westfalen.
+      </p>
 
-  <h2>7. Speicherdauer und Löschung</h2>
-  <p>
-    Lokale Daten bleiben auf deinem Gerät, bis du sie in der App löschst oder die App entfernst.
-    Über <em>Optionen → Konto &amp; alle Daten löschen</em> werden alle lokalen Daten, die iCloud-Sicherung (sofern angemeldet), deine von diesem Gerät gesendeten Feedback-Meldungen und Roadmap-Stimmen bei Supabase sowie der Apple-Anmelde-Token bei Apple widerrufen bzw. gelöscht.
-    Aktive Abonnements über Apple werden dadurch nicht gekündigt und müssen über die iOS-Einstellungen verwaltet werden.
-  </p>
+      <h2>7. Speicherdauer und Löschung</h2>
+      <p>
+        Lokale Daten bleiben auf deinem Gerät, bis du sie in der App löschst oder die App entfernst.
+        Über <em>Optionen → Konto &amp; alle Daten löschen</em> werden alle lokalen Daten, die
+        iCloud-Sicherung (sofern angemeldet), deine von diesem Gerät gesendeten Feedback-Meldungen
+        und Roadmap-Stimmen bei Supabase sowie der Apple-Anmelde-Token bei Apple widerrufen bzw.
+        gelöscht. Aktive Abonnements über Apple werden dadurch nicht gekündigt und müssen über die
+        iOS-Einstellungen verwaltet werden.
+      </p>
 
-  <h2>8. Änderungen</h2>
-  <p>Wir passen diese Erklärung an, wenn sich die Funktionen der App ändern. Es gilt die jeweils aktuelle Fassung auf dieser Seite.</p>
-</body>
+      <h2>8. Änderungen</h2>
+      <p>
+        Wir passen diese Erklärung an, wenn sich die Funktionen der App ändern. Es gilt die jeweils
+        aktuelle Fassung auf dieser Seite.
+      </p>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: 0">
+          <span class="meta">© 2026 loggd · loggd.de</span>
+          <span class="meta">
+            <a href="../index.html">Startseite</a> ·
+            <a href="../changelog.html">Changelog</a> ·
+            <a href="../roadmap.html">Roadmap</a> ·
+            <a href="../agb/">AGB</a> ·
+            <a href="../support.html">Support</a> ·
+            <a href="../impressum.html">Impressum</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+    <script src="../script.js?v=12" defer></script>
+  </body>
 </html>
