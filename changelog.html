@@ -11,7 +11,7 @@
     />
     <link rel="icon" href="assets/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
   </head>
   <body>
     <div class="nav-wrap">
@@ -37,16 +37,15 @@
         <p class="eyebrow">Changelog</p>
         <h1>Was ist neu in loggd.</h1>
         <p class="lead">
-          Alle bisherigen Updates im Überblick — neue Funktionen, Verbesserungen und behobene
-          Fehler nach Version sortiert.
+          Alle Updates kurz zusammengefasst. Tippe auf eine Version, um alle Details zu sehen.
         </p>
       </div>
 
-      <div class="filter-pills" role="tablist" aria-label="Einträge filtern">
+      <div class="filter-pills" role="tablist" aria-label="Updates filtern">
         <button class="filter-pill is-active" type="button" data-filter="all">Alle</button>
-        <button class="filter-pill" type="button" data-filter="Neu">Neu</button>
-        <button class="filter-pill" type="button" data-filter="Verbesserung">Verbesserung</button>
-        <button class="filter-pill" type="button" data-filter="Behoben">Behoben</button>
+        <button class="filter-pill" type="button" data-filter="Neu">Mit Neuheiten</button>
+        <button class="filter-pill" type="button" data-filter="Verbesserung">Mit Verbesserungen</button>
+        <button class="filter-pill" type="button" data-filter="Behoben">Mit Fehlerbehebungen</button>
       </div>
 
       <div class="entry-stack" id="changelog-list" aria-live="polite"></div>
@@ -83,20 +82,32 @@
           Behoben: "changelog-tag--fix",
         };
 
+        function summarize(punkte) {
+          if (!punkte.length) return "";
+          const first = punkte[0].text;
+          if (punkte.length === 1) return first;
+          const rest = punkte.length - 1;
+          const shortFirst = first.length > 140 ? first.slice(0, 137).trimEnd() + " …" : first;
+          return shortFirst + " (+ " + rest + (rest === 1 ? " weiterer Punkt)" : " weitere Punkte)");
+        }
+
         function render() {
           listEl.textContent = "";
           let rendered = 0;
 
-          versions.forEach((v) => {
-            const punkte =
-              activeFilter === "all"
-                ? v.punkte
-                : v.punkte.filter((p) => p.typ === activeFilter);
-            if (!punkte.length) return;
+          versions.forEach((v, idx) => {
+            if (activeFilter !== "all" && !v.punkte.some((p) => p.typ === activeFilter)) {
+              return;
+            }
             rendered++;
 
-            const card = document.createElement("article");
-            card.className = "entry-card";
+            const card = document.createElement("a");
+            card.className = "entry-card entry-card--link";
+            card.href =
+              "changelog-detail.html?v=" +
+              encodeURIComponent(v.version) +
+              "&i=" +
+              encodeURIComponent(idx);
 
             const head = document.createElement("div");
             head.className = "entry-head";
@@ -108,6 +119,19 @@
             verBadge.className = "pill-badge pill-badge--version";
             verBadge.textContent = "Version " + v.version;
             badges.appendChild(verBadge);
+
+            const counts = { Neu: 0, Verbesserung: 0, Behoben: 0 };
+            v.punkte.forEach((p) => {
+              if (counts[p.typ] !== undefined) counts[p.typ]++;
+            });
+
+            ["Neu", "Verbesserung", "Behoben"].forEach((typ) => {
+              if (!counts[typ]) return;
+              const pill = document.createElement("span");
+              pill.className = "pill-badge " + (tagClass[typ] || "");
+              pill.textContent = counts[typ] + " " + typ;
+              badges.appendChild(pill);
+            });
 
             const dateEl = document.createElement("span");
             dateEl.className = "meta";
@@ -122,33 +146,23 @@
             title.textContent = v.titel;
             card.appendChild(title);
 
-            const ul = document.createElement("ul");
-            ul.className = "changelog-list";
+            const summary = document.createElement("p");
+            summary.className = "entry-summary";
+            summary.textContent = summarize(v.punkte);
+            card.appendChild(summary);
 
-            punkte.forEach((p) => {
-              const li = document.createElement("li");
-              li.className = "changelog-item";
+            const more = document.createElement("span");
+            more.className = "entry-more";
+            more.textContent = "Alle Details ansehen →";
+            card.appendChild(more);
 
-              const tag = document.createElement("span");
-              tag.className = "changelog-tag " + (tagClass[p.typ] || "");
-              tag.textContent = p.typ;
-
-              const text = document.createElement("span");
-              text.textContent = p.text;
-
-              li.appendChild(tag);
-              li.appendChild(text);
-              ul.appendChild(li);
-            });
-
-            card.appendChild(ul);
             listEl.appendChild(card);
           });
 
           if (!rendered) {
             const empty = document.createElement("div");
             empty.className = "empty-state";
-            empty.textContent = "Keine Einträge in dieser Kategorie gefunden.";
+            empty.textContent = "Keine Updates in dieser Kategorie gefunden.";
             listEl.appendChild(empty);
           }
         }

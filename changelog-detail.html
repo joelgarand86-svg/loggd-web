@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Update-Details — loggd</title>
+    <meta
+      name="description"
+      content="Alle Neuerungen, Verbesserungen und Fehlerbehebungen dieser loggd-Version im Detail."
+    />
+    <link rel="icon" href="assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css?v=15" />
+  </head>
+  <body>
+    <div class="nav-wrap">
+      <header class="nav" id="nav">
+        <a class="brand" href="index.html">
+          <span class="brand-icon">
+            <picture>
+              <source srcset="assets/icon-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img src="assets/icon-light.webp" alt="" width="28" height="28" />
+            </picture>
+          </span>
+          <span>loggd</span>
+        </a>
+        <nav class="nav-links" aria-label="Navigation">
+          <a class="nav-link" href="changelog.html">Changelog</a>
+          <a class="nav-link" href="roadmap.html">Roadmap</a>
+        </nav>
+      </header>
+    </div>
+
+    <main class="wrap page-main" id="detail-root"></main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: 0">
+          <span class="meta">© 2026 loggd · loggd.de</span>
+          <span class="meta">
+            <a href="index.html">Startseite</a> ·
+            <a href="changelog.html">Changelog</a> ·
+            <a href="roadmap.html">Roadmap</a> ·
+            <a href="/datenschutz">Datenschutz</a> ·
+            <a href="/agb">AGB</a> ·
+            <a href="support.html">Support</a> ·
+            <a href="impressum.html">Impressum</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js?v=12" defer></script>
+    <script src="changelog-data.js?v=1"></script>
+    <script>
+      (function () {
+        const root = document.getElementById("detail-root");
+        const versions = Array.isArray(window.LOGGD_CHANGELOG) ? window.LOGGD_CHANGELOG : [];
+        const params = new URLSearchParams(window.location.search);
+        const paramV = params.get("v");
+        const paramI = params.get("i");
+
+        let index = -1;
+        if (paramI !== null && /^\d+$/.test(paramI)) {
+          const parsed = Number(paramI);
+          if (parsed >= 0 && parsed < versions.length) {
+            if (!paramV || versions[parsed].version === paramV) {
+              index = parsed;
+            }
+          }
+        }
+        if (index === -1 && paramV) {
+          index = versions.findIndex((item) => item.version === paramV);
+        }
+        if (index === -1 && versions.length > 0 && !paramV) {
+          index = 0;
+        }
+
+        const backLink = document.createElement("a");
+        backLink.className = "detail-back";
+        backLink.href = "changelog.html";
+        backLink.textContent = "← Alle Updates";
+        root.appendChild(backLink);
+
+        if (index === -1 || !versions[index]) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "Diese Version wurde leider nicht gefunden.";
+          root.appendChild(empty);
+          return;
+        }
+
+        const entry = versions[index];
+        document.title = "Version " + entry.version + " — loggd Changelog";
+
+        const head = document.createElement("div");
+        head.className = "page-head";
+
+        const metaRow = document.createElement("div");
+        metaRow.className = "entry-head";
+
+        const badges = document.createElement("div");
+        badges.className = "entry-badges";
+
+        const verBadge = document.createElement("span");
+        verBadge.className = "pill-badge pill-badge--version";
+        verBadge.textContent = "Version " + entry.version;
+        badges.appendChild(verBadge);
+
+        const dateEl = document.createElement("span");
+        dateEl.className = "meta";
+        dateEl.textContent = entry.datum;
+
+        metaRow.appendChild(badges);
+        metaRow.appendChild(dateEl);
+        head.appendChild(metaRow);
+
+        const h1 = document.createElement("h1");
+        h1.textContent = entry.titel;
+        head.appendChild(h1);
+
+        root.appendChild(head);
+
+        const groupsConfig = [
+          { typ: "Neu", label: "Neu", tagClass: "changelog-tag--neu" },
+          { typ: "Verbesserung", label: "Verbesserungen", tagClass: "changelog-tag--verbesserung" },
+          { typ: "Behoben", label: "Behoben", tagClass: "changelog-tag--fix" },
+        ];
+
+        const groupsWrap = document.createElement("div");
+        groupsWrap.className = "detail-groups";
+
+        groupsConfig.forEach((cfg) => {
+          const items = entry.punkte.filter((p) => p.typ === cfg.typ);
+          if (!items.length) return;
+
+          const card = document.createElement("section");
+          card.className = "entry-card";
+
+          const title = document.createElement("h2");
+          title.className = "detail-group-title";
+
+          const tag = document.createElement("span");
+          tag.className = "changelog-tag " + cfg.tagClass;
+          tag.textContent = cfg.label;
+          title.appendChild(tag);
+
+          const count = document.createElement("span");
+          count.className = "meta";
+          count.textContent = items.length + (items.length === 1 ? " Punkt" : " Punkte");
+          title.appendChild(count);
+
+          card.appendChild(title);
+
+          const ul = document.createElement("ul");
+          ul.className = "detail-list";
+          items.forEach((p) => {
+            const li = document.createElement("li");
+            li.textContent = p.text;
+            ul.appendChild(li);
+          });
+
+          card.appendChild(ul);
+          groupsWrap.appendChild(card);
+        });
+
+        root.appendChild(groupsWrap);
+
+        const nav = document.createElement("nav");
+        nav.className = "detail-nav";
+        nav.setAttribute("aria-label", "Zwischen Versionen wechseln");
+
+        if (index + 1 < versions.length) {
+          const older = versions[index + 1];
+          const prevBtn = document.createElement("a");
+          prevBtn.className = "detail-nav-btn";
+          prevBtn.href =
+            "changelog-detail.html?v=" +
+            encodeURIComponent(older.version) +
+            "&i=" +
+            encodeURIComponent(index + 1);
+          prevBtn.textContent = "← Version " + older.version;
+          nav.appendChild(prevBtn);
+        } else {
+          nav.appendChild(document.createElement("span"));
+        }
+
+        if (index - 1 >= 0) {
+          const newer = versions[index - 1];
+          const nextBtn = document.createElement("a");
+          nextBtn.className = "detail-nav-btn";
+          nextBtn.href =
+            "changelog-detail.html?v=" +
+            encodeURIComponent(newer.version) +
+            "&i=" +
+            encodeURIComponent(index - 1);
+          nextBtn.textContent = "Version " + newer.version + " →";
+          nav.appendChild(nextBtn);
+        }
+
+        root.appendChild(nav);
+      })();
+    </script>
+  </body>
+</html>
