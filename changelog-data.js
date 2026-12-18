@@ -1,16 +1,203 @@
 window.LOGGD_CHANGELOG = [
   {
-    "version": "4.0",
-    "titel": "Errungenschaften & verbesserter Compact Mode",
-    "datum": "02.12.2026",
+    "version": "5.0",
+    "titel": "Anpassbare Übersicht, Verdienst-Welle, Live-Header & mehr",
+    "datum": "14.12.2026",
     "punkte": [
       {
         "typ": "Neu",
-        "text": "Errungenschaften mit echten Emojis für Meilensteine bei Verdienst, Schichten, Konstanz und Extras"
+        "text": "Anpassbare Übersicht-Widgets: 8 wählbare Widgets (Arbeitszeitkonto, Budget, Grenzen, Steuer, Nächste Schicht, Krank & Urlaub, Schnellaktionen und Zeitleiste) — am unteren Rand hochziehen öffnet die Widget-Galerie, Gedrückthalten ordnet Kacheln per Drag & Drop frei an oder entfernt sie"
+      },
+      {
+        "typ": "Neu",
+        "text": "Interaktive Verdienst-Welle & Zukunfts-Prognose: animierte Kurve für Woche, Monat und Jahr mit Finger-Scrubbing für einzelne Tage, Wischen durch vergangene Zeiträume und Rechts-Überzug über „Heute“ in die Zukunfts-Prognose inkl. „Heute“-Rücksprung"
+      },
+      {
+        "typ": "Neu",
+        "text": "Neue Farb-Themes & animierte Live-Header: alle 6 Akzentfarben mit neuen Header-Verläufen, tiefem App-Hintergrund, feinen Liquid-Glass-Kartenrändern und stummen Live-Header-Videos, die bei Schichtende sanft auslaufen"
+      },
+      {
+        "typ": "Neu",
+        "text": "Erweiterte Verdienst-Auswertung: neue Jahresansicht, 20-Wochen-Aktivitäts-Heatmap, Donut-Diagramm nach Jobs oder Verdienst-Bestandteilen, Arbeitsserien-Anzeige (Streak), Vorperioden-Vergleichsbalken, Ø-Linie und effektiver Ø Stundenlohn"
+      },
+      {
+        "typ": "Neu",
+        "text": "Globaler Job-Filter in der Übersicht: filtert bei mehreren Jobs per Job-Pill oben links die gesamte Übersicht inklusive Verdienst-Details und Suche"
+      },
+      {
+        "typ": "Neu",
+        "text": "Zuschläge kostenlos für alle: Nacht-, Sonntags- und Feiertagszuschläge sind ab sofort auch ohne loggd+ komplett nutzbar"
+      },
+      {
+        "typ": "Neu",
+        "text": "Kostenlose Testphase & neue loggd+-Paywall: 3 Tage kostenlos testen im Monatsabo und 7 Tage im Jahresabo, neugestaltete Paywall im App-Verlauf mit antippbaren Feature-Detail-Sheets, persönlichem Entwickler-Sheet und fairem Downgrade-Schutz ohne Datenverlust"
+      },
+      {
+        "typ": "Neu",
+        "text": "Getrennte Lohnabrechnungen pro Job: bei mehreren Jobs werden Gehaltseingänge und Lohnabrechnungen einzeln je Job erfasst und direkt über die Home-Gehaltsabfrage bestätigt"
+      },
+      {
+        "typ": "Neu",
+        "text": "Pausen-Countdown & Sicherheitsabfragen im Live-Modus: laufende Pausen zählen im Header von der geplanten Pausenzeit herunter (Überziehungen in Orange) und schützen mit Bestätigungsdialogen vor versehentlichem Starten oder Beenden; Einstempeln-Pill direkt im kompakten Home-Header"
+      },
+      {
+        "typ": "Neu",
+        "text": "Schicht-Tab-Kopf-Pill: neue geteilte Liquid-Glass-Pill oben für Job-Auswahl und Schicht-Typ (Arbeit / Krank / Urlaub) — per Menü oder direkt per seitlichem Wisch wechselbar"
+      },
+      {
+        "typ": "Neu",
+        "text": "Apple Watch Smart Stack & CarPlay Live Activity: neue kompakte Live-Aktivität für laufende Schichten mit Job-Logo, Live-Verdienst, Timer und Fortschrittsbalken"
+      },
+      {
+        "typ": "Neu",
+        "text": "Interaktives Scrubbing & neue Profil-Hero-Karte: Werte in der Arbeitszeitkonto-Saldokurve und im Budget-Verteilungsbalken direkt per Fingerstreichen abtasten; Profil-Seite mit neuer akzentfarbener Hero-Karte und gläsernen Info-Pills"
       },
       {
         "typ": "Verbesserung",
-        "text": "Compact Mode: Wochentage und Datum stehen mittig am unteren Kartenrand, und ein +-Knopf klappt aktivierte Features auf Tipp aus"
+        "text": "Aufgeräumte Optionen & „Was ist neu?“-Seite: kompakter akzentfarbener loggd+-Button, permanente Navigationsleiste mit Liquid-Glass-Buttons für „Was ist neu?“ und Darstellung sowie neues Feature-Karussell mit automatischem Wechsel"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Home-Karten & Inline-Features: sanftes Einrasten der Karten beim Scrollen mit dezenter Haptik, beschriftete Liquid-Glass-Pills neben dem +-Knopf sowie kompaktere getrennte Schnellbereiche für Trinkgeld und Provision"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Live Activity & Dynamic Island im Feinschliff: klarere Typografie mit Timer-Kontext (Rest / Seit / Pausiert), kontrastgeprüfte Akzentfarben auf hellem Sperrbildschirm, besseres Always-On-Display und saubere Darstellung monochromer Job-Logos"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Übersicht-Suche & Schicht-Tab: flüssigeres Scrollen in der Suche mit übernommenem Job-Filter, größere Liquid-Glass-Tagespills im Schicht-Tab und direkter Start im Fein-Lineal beim Bearbeiten bestehender Schichten"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Ehrlicher iCloud-Status & zuverlässige Datenlöschung: Status „iCloud bereit“ bis zur ersten bestätigten Sicherung sowie automatisches Nachholen ausstehender Server-Löschungen nach einem Offline-Reset"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Pausierte Live Activity: Fortschrittsbalken und Minimal-Ring frieren während einer Pause am exakten Pausenstand in Orange ein, statt weiterzulaufen"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Monatsziel-Benachrichtigungen & Einstempeln: 50-%- und 100-%-Hinweise zählen nur tatsächlich geleistete Schichten; geplante Einstempeln-Schichten und Tages-Einträge ohne Uhrzeit werden nicht mehr fälschlich automatisch abgeschlossen"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Verdienst-, Netto- & Abwesenheits-Berechnungen: kein fälschlicher Brutto-als-Netto-Fallback ohne Monatsbasis, bezahlte Krankheits-/Urlaubstage ohne Uhrzeit speichern ihren echten Verdienst, geplante Abwesenheiten zählen in der Jahresübersicht mit und PKV wird beim Nebenjob-Abgleich nicht fälschlich abgezogen"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Schicht-Tab, Suche & iCloud-Backup: „Heute“-Einstieg erkennt laufende und heute endende Nachtschichten; Schließen der Übersicht-Suche löst keine dahinterliegende Zeitraum-Pill mehr aus; unbestätigte lokale Backups verdrängen keine bestätigten iCloud-Sicherungen"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Stabilität & Aufräumen: zuverlässigere StoreKit-2-Abo-Erkennung beim Offline-Kaltstart, vollständiges Entfernen job-spezifischer Abrechnungen beim Job-Löschen, sauberer Theme-Reset nach Datenlöschung sowie pausierte Hintergrund-Animationen"
+      }
+    ]
+  },
+  {
+    "version": "4.0",
+    "titel": "Zeitlineal, neues Home-Design, Errungenschaften & mehr",
+    "datum": "04.12.2026",
+    "punkte": [
+      {
+        "typ": "Neu",
+        "text": "Zeitlineal beim Schicht eintragen: Beginn und Ende wählst du jetzt direkt im Formular über das neue horizontale 24-Stunden-Zeitlineal mit wischbaren Schnellwahl-Presets, +1h-Sprungtaste, wählbarer Schrittweite (5, 10 oder 15 Min.), Tagesversatz (-1 Tag / +1 Tag) und Live-Konfliktprüfung"
+      },
+      {
+        "typ": "Neu",
+        "text": "Mehrfachauswahl beim Schicht eintragen: direkter Umschalter zwischen „Ein Tag“ und „Mehrere Tage“, Ein-Tap-Auswahl „Mo–Fr“ für freie Werktage sowie Mehrfach-Kalender mit Anzeige übersprungener belegter Tage"
+      },
+      {
+        "typ": "Neu",
+        "text": "Neuer Home-Header & Inline-Features: der kompakte, zentrierte Home-Header ist jetzt Standard — mit wischbarer Monatsinfo- und Live-Status-Pille, Datum am unteren Kartenrand sowie einem +-Button, der Checkliste, Tracking, Trinkgeld und Provision direkt auf Home ausklappt"
+      },
+      {
+        "typ": "Neu",
+        "text": "Ist-Stand & Prognose per Swipe: wische auf dem Betrag im Home-Header seitlich, um zwischen Prognose (inkl. geplanter Schichten) und aktuellem Ist-Stand zu wechseln — alle Monats-Kennzahlen passen sich direkt an"
+      },
+      {
+        "typ": "Neu",
+        "text": "Errungenschaften: 18 Meilensteine mit Emojis in vier Kategorien (Verdienst, Schichten, Konstanz und Extras), Fortschrittskarte im Profil, Filteransicht und Toast bei neuen Freischaltungen"
+      },
+      {
+        "typ": "Neu",
+        "text": "Entgeltfortzahlung bei Krankheit (§ 3 EFZG): Krankheitstage rechnen standardmäßig mit Basis-Lohnfortzahlung (außer bei Freischicht/Honorar); optional lässt sich „Unbezahlt (ohne Entgeltfortzahlung)“ pro Schicht oder im Mehrfacheintrag aktivieren"
+      },
+      {
+        "typ": "Neu",
+        "text": "Steuerjahr 2027: vollständige Steuer- und Sozialversicherungswerte für 2027 (Mindestlohn 14,60 €/Std., Minijob-Grenze 633 €, neue Beitragsbemessungsgrenzen und ESt-Tarif) — alle Hinweise und Berechnungen ziehen die Werte dynamisch"
+      },
+      {
+        "typ": "Neu",
+        "text": "Onboarding erweitert: neuer Schritt „Abrechnung & Ansicht“ zum Festlegen von Abrechnungszeitraum und Zahltag-Regel direkt bei der Einrichtung"
+      },
+      {
+        "typ": "Neu",
+        "text": "KI-Chat: gespeicherte Unterhaltungen per Wisch nach links löschen, Live-Anzeige des aktiven Werkzeugs beim Denken und visuelle Schicht-Karten bei Bearbeitungs- und Lösch-Bestätigungen"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Neues ruhiges Design (iOS 26 Liquid Glass): klare Trennung zwischen schwebenden Liquid-Glass-Steuerelementen und ruhigen, flachen Inhalts-Karten in der gesamten App — ohne doppelte Glas-Rahmen, Hintergrund-Glows oder Großbuchstaben-Überschriften"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Zukunftsmonate & Live-Monatsziel auf Home: im Home-Header lässt sich bis zu 24 Monate in die Zukunft blättern; die Monatsziel-Karte wächst während laufender Schichten sekündlich live mit"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Überarbeitete Feature-Paywall: alle loggd+-Hinweise nutzen das neue ruhige Design mit einheitlicher Kaufleiste und dem neuen loggd+-Badge"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Toasts über der Tab-Leiste: einheitliche, kompakte Liquid-Glass-Kapseln über der Tab-Leiste, die sich per Tipp sofort schließen lassen"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Übersicht-Suche: findet Schichten jetzt auch nach Wochentagen (z. B. „Montag“ oder „Fr“) mit kompakter Datums-Spalte und zeigt den Verdienst bei bezahlten Abwesenheiten an"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Stärkerer Zahlen-Sichtschutz: höhere Unschärfe schützt auch große Beträge im Home-Header zuverlässig vor fremden Blicken"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Tab-Leiste & Schnellmenü: die Tab-Leiste blendet sich bei geöffneter Tastatur sauber aus; das +-Schnellmenü zeigt nur relevante Aktionen"
+      },
+      {
+        "typ": "Verbesserung",
+        "text": "Aktualisierte Pendlerpauschale: Erklärung zur Entfernungspauschale auf einheitlich 0,38 € ab dem 1. Kilometer aktualisiert"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Lohnabrechnung prüfen: Stabilitäts-Fix verhindert einen möglichen Absturz beim Öffnen des Abrechnungs-Sheets"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Gehaltsabfrage in der Zeitleiste: beim Speichern eines Gehaltseingangs bleibt der nahtlose Übergang zum Lohnabgleich offen"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Schneller Sprung aus der Suche: Tippen auf ein Suchergebnis öffnet die Schicht direkt im Schicht-Tab ohne kurzes Aufblitzen der Übersicht"
+      },
+      {
+        "typ": "Behoben",
+        "text": "loggd+ in Sandbox & TestFlight: frisch gekaufte Abos bleiben direkt nach dem Kauf aktiv, auch wenn der App Store die Berechtigung verzögert meldet"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Monatsstunden & Krankheitstage: geplante und laufende Arbeitsschichten zählen korrekt in die Stunden-Prognose auf Home und Job-Karten; Krankheitstage rechnen keine SFN-Zuschläge, Boni oder Trinkgelder fälschlich hinzu"
+      },
+      {
+        "typ": "Behoben",
+        "text": "KI-Zeiträume & Datumsverständnis: „Dieser Monat“ und „Letzter Monat“ in der KI folgen jetzt dem eingestellten Abrechnungstag; deutsche Datumsangaben werden präziser erkannt"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Trinkgeld & Provision: die Schnellerfassung listet nur noch laufende und vergangene Schichten statt zukünftiger geplanter Einträge"
+      },
+      {
+        "typ": "Behoben",
+        "text": "Detail-Korrekturen: stabile Breiten und Höhen in Kalender und Übersicht, kein „Max“-Fallback mehr in Begrüßung und Vorschau ohne Vornamen, stabiles Speichern im Mehrfachauswahl-Modus sowie sauberer Concurrency-Fix bei Benachrichtigungen"
       }
     ]
   },
