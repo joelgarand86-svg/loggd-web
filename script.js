@@ -334,7 +334,7 @@ if (
   });
 }
 
-// Launch Waitlist Form (sends directly to joelgarand@yahoo.de via FormSubmit)
+// Launch Waitlist Form (via Web3Forms)
 const waitlistForm = document.getElementById("waitlist-form");
 const waitlistEmail = document.getElementById("waitlist-email");
 const waitlistStatus = document.getElementById("waitlist-status");
