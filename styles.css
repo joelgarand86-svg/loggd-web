@@ -286,7 +286,7 @@ main {
 }
 
 .nav.scrolled {
-  max-width: 700px;
+  max-width: 860px;
   height: 54px;
   margin-top: 12px;
   padding: 0 12px 0 18px;
@@ -391,6 +391,14 @@ main {
 
 .nav-link:hover {
   color: var(--ink);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
 }
 
 /* Buttons & Subtle Status Badges */
@@ -1308,6 +1316,170 @@ main {
   margin: 24px 0;
 }
 
+/* About / Founder Page */
+.about-hero {
+  padding-top: clamp(32px, 5vw, 64px);
+  padding-bottom: 24px;
+}
+
+.about-card {
+  border-radius: 36px;
+  padding: clamp(28px, 4.5vw, 56px);
+  background:
+    radial-gradient(70% 60% at 15% 0%, var(--t-chrome), transparent 70%),
+    radial-gradient(60% 55% at 88% 100%, var(--t-sky), transparent 70%),
+    var(--panel);
+  border: 1px solid var(--hair);
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: start;
+}
+
+.founder-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 28px;
+  border: 1px solid var(--hair);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+  background: var(--chip);
+}
+
+.about-role {
+  margin: 10px 0 0;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--grey);
+}
+
+.about-facts {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--tile-bg);
+  border: 1px solid var(--hair);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-bio {
+  margin: 24px 0 0;
+  display: grid;
+  gap: 14px;
+  max-width: 60ch;
+}
+
+.about-bio p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.62;
+  color: var(--grey);
+}
+
+.about-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.about-details {
+  padding-top: clamp(40px, 5vw, 72px);
+  padding-bottom: clamp(72px, 10vw, 128px);
+}
+
+.about-section-head {
+  margin-bottom: 24px;
+}
+
+.about-dl {
+  margin: 14px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.about-dl dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--grey2);
+}
+
+.about-dl dd {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.about-link-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.about-ext-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.2s ease, transform 0.2s var(--settle);
+}
+
+.about-ext-link:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.about-ext-meta {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--grey2);
+}
+
+.about-ext-status {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--hair);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-inline-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Choreographed Staggered Scroll Animations (Apple-style sequential entrance) */
 @media (prefers-reduced-motion: no-preference) {
   .anim-ready .anim-copy {
@@ -1392,8 +1564,13 @@ main {
   .hero-grid,
   .stack-card-grid,
   .privacy-grid,
-  .faq-grid {
+  .faq-grid,
+  .about-hero-grid {
     grid-template-columns: 1fr;
+  }
+
+  .founder-photo {
+    max-width: 220px;
   }
 
   .hero {
@@ -1482,6 +1659,20 @@ main {
   .nav {
     height: 58px;
     padding: 0 12px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .about-card {
+    border-radius: 26px;
+    padding: 22px 18px;
+  }
+
+  .founder-photo {
+    max-width: 164px;
+    border-radius: 22px;
   }
 
   main {
