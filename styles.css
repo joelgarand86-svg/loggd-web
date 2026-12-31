@@ -274,6 +274,9 @@ main {
   border-radius: 0;
   background: transparent;
   border: 1px solid transparent;
+}
+
+.nav.nav-ready {
   transition:
     max-width 0.45s var(--glide),
     height 0.45s var(--glide),

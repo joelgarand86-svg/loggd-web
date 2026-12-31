@@ -1,11 +1,59 @@
-// Scroll-morphing floating navigation bar
+// Scroll-morphing floating navigation bar (no initial reload flash/bounce)
 const nav = document.getElementById("nav");
 if (nav) {
-  const onScroll = () => {
-    nav.classList.toggle("scrolled", window.scrollY > 32);
+  const navKey = `navScrolled:${location.pathname}`;
+  const saveNavState = (scrolled) => {
+    try {
+      sessionStorage.setItem(navKey, scrolled ? "1" : "0");
+    } catch {}
   };
+
+  const onScroll = () => {
+    const scrolled = window.scrollY > 32;
+    if (nav.dataset.restored === "1" && !scrolled) return;
+    if (scrolled) delete nav.dataset.restored;
+    nav.classList.toggle("scrolled", scrolled);
+    saveNavState(scrolled);
+  };
+
+  const enableNavTransition = () => {
+    if (nav.classList.contains("nav-ready")) return;
+    delete nav.dataset.restored;
+    onScroll();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => nav.classList.add("nav-ready"));
+    });
+  };
+
+  const onFirstUserInput = () => {
+    if (nav.classList.contains("nav-ready")) return;
+    delete nav.dataset.restored;
+    onScroll();
+    void nav.offsetWidth;
+    nav.classList.add("nav-ready");
+  };
+
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("pagehide", () => saveNavState(window.scrollY > 32));
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) {
+      nav.classList.remove("nav-ready");
+      delete nav.dataset.restored;
+      onScroll();
+      requestAnimationFrame(() => nav.classList.add("nav-ready"));
+    }
+  });
+
+  window.addEventListener("wheel", onFirstUserInput, { passive: true, once: true });
+  window.addEventListener("touchstart", onFirstUserInput, { passive: true, once: true });
+  window.addEventListener("keydown", onFirstUserInput, { passive: true, once: true });
+
+  if (document.readyState === "complete") {
+    enableNavTransition();
+  } else {
+    window.addEventListener("load", enableNavTransition, { once: true });
+  }
 }
 
 // Smooth in-page navigation WITHOUT changing the URL hash (#plus, #faq, etc.)
