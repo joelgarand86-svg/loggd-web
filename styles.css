@@ -1339,9 +1339,9 @@ main {
 
 .about-card-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: clamp(16px, 3vw, 32px);
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(20px, 3.5vw, 40px);
 }
 
 .founder-photo {
@@ -1675,10 +1675,6 @@ main {
   .about-card {
     border-radius: 26px;
     padding: 22px 18px;
-  }
-
-  .about-card-head {
-    align-items: center;
   }
 
   .founder-photo {
