@@ -1325,6 +1325,7 @@ main {
 .about-card {
   border-radius: 36px;
   padding: clamp(28px, 4.5vw, 56px);
+  text-align: center;
   background:
     radial-gradient(70% 60% at 15% 0%, var(--t-chrome), transparent 70%),
     radial-gradient(60% 55% at 88% 100%, var(--t-sky), transparent 70%),
@@ -1334,14 +1335,15 @@ main {
 
 .about-card-head {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: clamp(16px, 3vw, 32px);
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
 }
 
 .founder-photo {
-  width: clamp(88px, 11vw, 128px);
-  height: clamp(88px, 11vw, 128px);
+  width: 112px;
+  height: 112px;
+  margin-bottom: 20px;
   flex: none;
   aspect-ratio: 1 / 1;
   object-fit: cover;
@@ -1365,6 +1367,7 @@ main {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -1382,10 +1385,10 @@ main {
 }
 
 .about-bio {
-  margin: 24px 0 0;
+  margin: 24px auto 0;
   display: grid;
   gap: 14px;
-  max-width: 68ch;
+  max-width: 60ch;
 }
 
 .about-bio p {
@@ -1399,6 +1402,7 @@ main {
   margin-top: 28px;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
   align-items: center;
 }
@@ -1673,13 +1677,10 @@ main {
     padding: 22px 18px;
   }
 
-  .about-card-head {
-    align-items: center;
-  }
-
   .founder-photo {
-    width: 76px;
-    height: 76px;
+    width: 92px;
+    height: 92px;
+    margin-bottom: 16px;
   }
 
   .about-actions .btn {
