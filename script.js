@@ -1,10 +1,14 @@
-// Scroll-morphing floating navigation bar (no initial reload flash/bounce)
+// Scroll-morphing floating navigation bar (no reload flash/bounce)
 const nav = document.getElementById("nav");
 if (nav) {
   const navKey = `navScrolled:${location.pathname}`;
   const saveNavState = (scrolled) => {
     try {
-      sessionStorage.setItem(navKey, scrolled ? "1" : "0");
+      if (scrolled) {
+        sessionStorage.setItem(navKey, String(Date.now()));
+      } else {
+        sessionStorage.removeItem(navKey);
+      }
     } catch {}
   };
 
@@ -20,17 +24,23 @@ if (nav) {
     if (nav.classList.contains("nav-ready")) return;
     delete nav.dataset.restored;
     onScroll();
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => nav.classList.add("nav-ready"));
-    });
-  };
-
-  const onFirstUserInput = () => {
-    if (nav.classList.contains("nav-ready")) return;
-    delete nav.dataset.restored;
-    onScroll();
     void nav.offsetWidth;
     nav.classList.add("nav-ready");
+  };
+
+  const scrollKeys = new Set([
+    "ArrowUp",
+    "ArrowDown",
+    "PageUp",
+    "PageDown",
+    "Home",
+    "End",
+    " ",
+  ]);
+  const onScrollKey = (e) => {
+    if (!scrollKeys.has(e.key)) return;
+    window.removeEventListener("keydown", onScrollKey);
+    enableNavTransition();
   };
 
   onScroll();
@@ -41,19 +51,22 @@ if (nav) {
       nav.classList.remove("nav-ready");
       delete nav.dataset.restored;
       onScroll();
-      requestAnimationFrame(() => nav.classList.add("nav-ready"));
+      return;
+    }
+    if (nav.dataset.restored === "1") {
+      setTimeout(() => {
+        if (nav.dataset.restored === "1") {
+          delete nav.dataset.restored;
+          onScroll();
+        }
+      }, 350);
     }
   });
 
-  window.addEventListener("wheel", onFirstUserInput, { passive: true, once: true });
-  window.addEventListener("touchstart", onFirstUserInput, { passive: true, once: true });
-  window.addEventListener("keydown", onFirstUserInput, { passive: true, once: true });
-
-  if (document.readyState === "complete") {
-    enableNavTransition();
-  } else {
-    window.addEventListener("load", enableNavTransition, { once: true });
-  }
+  window.addEventListener("wheel", enableNavTransition, { passive: true, once: true });
+  window.addEventListener("touchmove", enableNavTransition, { passive: true, once: true });
+  window.addEventListener("pointerdown", enableNavTransition, { passive: true, once: true });
+  window.addEventListener("keydown", onScrollKey, { passive: true });
 }
 
 // Smooth in-page navigation WITHOUT changing the URL hash (#plus, #faq, etc.)
@@ -67,6 +80,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     if (!id) return;
     if (id === "top") {
       e.preventDefault();
+      if (nav) nav.classList.add("nav-ready");
       window.scrollTo({
         top: 0,
         behavior: prefersNoReducedMotion ? "smooth" : "auto",
@@ -76,6 +90,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
+    if (nav) nav.classList.add("nav-ready");
     target.scrollIntoView({
       behavior: prefersNoReducedMotion ? "smooth" : "auto",
       block: "start",

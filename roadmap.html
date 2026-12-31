@@ -30,7 +30,7 @@
           <a class="nav-link" href="index.html">Startseite</a>
         </nav>
       </header>
-      <script>try{var n=performance.getEntriesByType("navigation")[0];if(n&&(n.type==="reload"||n.type==="back_forward")&&sessionStorage.getItem("navScrolled:"+location.pathname)==="1"){var h=document.getElementById("nav");h.classList.add("scrolled");h.dataset.restored="1"}}catch(e){}</script>
+      <script>try{var t=+sessionStorage.getItem("navScrolled:"+location.pathname);if(window.scrollY>32||(t&&Date.now()-t<5000)){var h=document.getElementById("nav");h.classList.add("scrolled");h.dataset.restored="1"}}catch(e){}</script>
     </div>
 
     <main class="wrap page-main">
@@ -75,7 +75,7 @@
       </div>
     </footer>
 
-    <script src="script.js?v=13" defer></script>
+    <script src="script.js?v=14" defer></script>
     <script>
       (function () {
         const SUPABASE_URL = "https://ugylvqznwopwryjxkgnc.supabase.co";
